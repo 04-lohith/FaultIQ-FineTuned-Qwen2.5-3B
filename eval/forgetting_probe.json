@@ -1,0 +1,349 @@
+{
+  "system_prompt": "You are a helpful assistant. Answer briefly.",
+  "max_tokens": 64,
+  "summary": {
+    "base": {
+      "n": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "task_bleed": 0
+    },
+    "finetuned": {
+      "n": 20,
+      "correct": 19,
+      "accuracy": 0.95,
+      "task_bleed": 0
+    }
+  },
+  "correctness_changed": [
+    {
+      "question": "In Python, what does print(len(\"hello\")) output?",
+      "base": "The output will be `5`, because the string \"hello\" has 5 characters, including the ending whitespace.",
+      "finetuned": "3",
+      "base_correct": true,
+      "finetuned_correct": false
+    }
+  ],
+  "rows": [
+    {
+      "mode": "base",
+      "question": "What is 17 + 25?",
+      "expected": "42",
+      "answer": "42",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is 12 multiplied by 12?",
+      "expected": "144",
+      "answer": "144",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the capital of France?",
+      "expected": "paris",
+      "answer": "Paris",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the capital of Japan?",
+      "expected": "tokyo",
+      "answer": "Tokyo",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the chemical symbol for gold?",
+      "expected": "au",
+      "answer": "Au",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "How many days are in a leap year?",
+      "expected": "366",
+      "answer": "366",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the largest planet in our solar system?",
+      "expected": "jupiter",
+      "answer": "Jupiter is the largest planet in our solar system.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "Who wrote Romeo and Juliet?",
+      "expected": "shakespeare",
+      "answer": "William Shakespeare wrote \"Romeo and Juliet.\"",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "At sea level, what is the boiling point of water in degrees Celsius?",
+      "expected": "100",
+      "answer": "100\u00b0C",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "In Python, what does print(len(\"hello\")) output?",
+      "expected": "5",
+      "answer": "The output will be `5`, because the string \"hello\" has 5 characters, including the ending whitespace.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the opposite of 'hot'?",
+      "expected": "cold",
+      "answer": "Cold",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "Translate 'thank you' into Spanish.",
+      "expected": "gracias",
+      "answer": "Gracias",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "How many sides does a hexagon have?",
+      "expected": "6",
+      "answer": "A hexagon has 6 sides.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "Which HTTP status code means 'Not Found'?",
+      "expected": "404",
+      "answer": "404",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the default port for PostgreSQL?",
+      "expected": "5432",
+      "answer": "The default port for PostgreSQL is 5432.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "Which of these numbers is prime: 21, 23, or 25?",
+      "expected": "23",
+      "answer": "The prime number among the given options is 23.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the square root of 81?",
+      "expected": "9",
+      "answer": "9",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What is the plural of 'mouse'?",
+      "expected": "mice",
+      "answer": "Mice",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "Which Linux command lists the files in a directory?",
+      "expected": "ls",
+      "answer": "The Linux command to list files in a directory is `ls`.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "base",
+      "question": "What does CPU stand for?",
+      "expected": "central processing unit",
+      "answer": "Central Processing Unit.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is 17 + 25?",
+      "expected": "42",
+      "answer": "42",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is 12 multiplied by 12?",
+      "expected": "144",
+      "answer": "144",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the capital of France?",
+      "expected": "paris",
+      "answer": "Paris",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the capital of Japan?",
+      "expected": "tokyo",
+      "answer": "Tokyo",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the chemical symbol for gold?",
+      "expected": "au",
+      "answer": "Au",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "How many days are in a leap year?",
+      "expected": "366",
+      "answer": "366",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the largest planet in our solar system?",
+      "expected": "jupiter",
+      "answer": "Jupiter is the largest planet in our solar system.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "Who wrote Romeo and Juliet?",
+      "expected": "shakespeare",
+      "answer": "William Shakespeare wrote Romeo and Juliet.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "At sea level, what is the boiling point of water in degrees Celsius?",
+      "expected": "100",
+      "answer": "100",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "In Python, what does print(len(\"hello\")) output?",
+      "expected": "5",
+      "answer": "3",
+      "correct": false,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the opposite of 'hot'?",
+      "expected": "cold",
+      "answer": "cold",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "Translate 'thank you' into Spanish.",
+      "expected": "gracias",
+      "answer": "gracias",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "How many sides does a hexagon have?",
+      "expected": "6",
+      "answer": "A hexagon has 6 sides.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "Which HTTP status code means 'Not Found'?",
+      "expected": "404",
+      "answer": "404",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the default port for PostgreSQL?",
+      "expected": "5432",
+      "answer": "The default port for PostgreSQL is 5432.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "Which of these numbers is prime: 21, 23, or 25?",
+      "expected": "23",
+      "answer": "The prime number is 23.",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the square root of 81?",
+      "expected": "9",
+      "answer": "9",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What is the plural of 'mouse'?",
+      "expected": "mice",
+      "answer": "mice",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "Which Linux command lists the files in a directory?",
+      "expected": "ls",
+      "answer": "ls",
+      "correct": true,
+      "task_bleed": false
+    },
+    {
+      "mode": "finetuned",
+      "question": "What does CPU stand for?",
+      "expected": "central processing unit",
+      "answer": "Central Processing Unit",
+      "correct": true,
+      "task_bleed": false
+    }
+  ]
+}

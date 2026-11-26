@@ -1,0 +1,4 @@
+rank_order,run_name,lora_rank,lora_scale,learning_rate,max_seq_length,best_step,best_val_loss,final_train_loss,peak_memory_gb,wall_clock_min,status
+1,run3_r32_lr5e5,32,2.0,5e-05,768,500,0.159215,0.069926,11.424,63.0,early_stopped
+2,run2_r8_lr2e4,8,2.0,0.0002,768,300,0.160411,0.084814,11.327,42.6,early_stopped
+3,run1_r16_lr1e4,16,2.0,0.0001,768,550,0.162768,0.060709,11.359,67.6,early_stopped

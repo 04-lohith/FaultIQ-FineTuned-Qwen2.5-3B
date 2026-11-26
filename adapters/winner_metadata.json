@@ -1,0 +1,91 @@
+{
+  "winning_run": "run2_r8_lr2e4",
+  "config_path": "configs/run2_r8_lr2e4.yaml",
+  "config_snapshot": "experiments/run2_r8_lr2e4/config_used.yaml",
+  "best_step": 300,
+  "best_val_loss": 0.16041059792041779,
+  "source_checkpoint": "adapters/run2_r8_lr2e4/0000300_adapters.safetensors",
+  "source_dir": "experiments/run2_r8_lr2e4/best_adapter",
+  "lora_parameters": {
+    "keys": [
+      "self_attn.q_proj",
+      "self_attn.k_proj",
+      "self_attn.v_proj",
+      "self_attn.o_proj"
+    ],
+    "rank": 8,
+    "scale": 2.0,
+    "dropout": 0.05
+  },
+  "learning_rate": null,
+  "status": "benchmark_selected",
+  "wandb_url": null,
+  "adapters_sha256": "27f9f5ad8c565035a87ce5b6fbd44f457978a9ee40e9386b28e28d5f9db4bf85",
+  "replaced_files": [
+    "adapters.safetensors",
+    "adapter_config.json",
+    "winner_metadata.json"
+  ],
+  "promoted_at": "2026-11-26T13:45:30.373845+00:00",
+  "usage": "mlx_lm.generate --model mlx-community/Qwen2.5-3B-Instruct-4bit --adapter-path adapters",
+  "benchmark_selection": {
+    "selected_by": "held-out benchmark (eval_benchmark.py --compare)",
+    "rule": "max pooled (test+gold) macro F1, tiebreak accuracy; prefer smaller rank within 0.5 pp",
+    "reason": "run2_r8_lr2e4 (rank 8) is within 0.5 pp macro F1 of the leader run3_r32_lr5e5 (rank 32; 0.9634 vs 0.9636), so the smaller adapter wins the tie.",
+    "pooled_heldout": {
+      "n": 124,
+      "accuracy": 0.9596774193548387,
+      "macro_f1": 0.9633671421745955,
+      "weighted_f1": 0.963422347037855,
+      "schema_validity": 0.9919354838709677
+    },
+    "per_dataset": {
+      "test": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "schema_validity": 1.0
+      },
+      "gold_benchmark": {
+        "accuracy": 0.9,
+        "macro_f1": 0.9080170122275387,
+        "weighted_f1": 0.9080170122275385,
+        "schema_validity": 0.98
+      }
+    },
+    "comparison_report": "eval/comparison_report.md",
+    "decided_at": "2026-11-26T13:45:29.153420+00:00"
+  },
+  "previous_winner": {
+    "winning_run": "run3_r32_lr5e5",
+    "best_val_loss": 0.159215,
+    "best_step": 500
+  },
+  "note": "Validation loss ranked run3_r32_lr5e5 first (0.1592 vs 0.1604), but the gap is within noise on 48 validation rows and val loss measures token-level likelihood of the whole JSON (category + free-text reason + confidence), not whether the category is right. On the 124 held-out rows the benchmark task metric is pooled macro F1 0.9634 for run2_r8_lr2e4 vs 0.9636 for run3_r32_lr5e5. run2_r8_lr2e4 (rank 8) is within 0.5 pp macro F1 of the leader run3_r32_lr5e5 (rank 32; 0.9634 vs 0.9636), so the smaller adapter wins the tie.",
+  "deployment": {
+    "inference_engine": "src/inference.py (FaultIQEngine)",
+    "generation": {
+      "temp": 0.0,
+      "repetition_penalty": 1.1,
+      "repetition_context_size": 20,
+      "max_tokens": 96
+    },
+    "guarded_benchmark": {
+      "test": {
+        "accuracy": 1.0,
+        "schema_valid": 1.0,
+        "truncated": 0,
+        "max_generation_tokens": 49
+      },
+      "gold_benchmark": {
+        "accuracy": 0.92,
+        "schema_valid": 1.0,
+        "truncated": 0,
+        "max_generation_tokens": 58
+      }
+    },
+    "verification": "eval/inference_verification.json",
+    "adapter_config_note": "Deployment adapter_config.json is reduced to the loader fields (fine_tune_type, num_layers, lora_parameters) plus non-sensitive provenance; the full training config is in experiments/run2_r8_lr2e4/best_adapter/.",
+    "card": "adapters/ADAPTER_CARD.md"
+  }
+}

@@ -1,0 +1,68 @@
+Loading configuration file ./configs/run3_r32_lr5e5.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 6642.40it/s]
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-3B-Instruct-4bit                                                            │
+│    type            lora · 16 layers · rank 32                                                                        │
+│    dataset         ./mlx_data                                                                                        │
+│    optimizer       adam · lr 5.0e-05                                                                                 │
+│    batch · iters   4 · 1,032                                                                                         │
+│    max seq         768                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.212% (6.554M/3085.939M)
+  iter   train_loss     tok/s     tokens
+     1    val 3.194    27.94s
+    25    1.399 ▼       41      4.3k
+    50    val 0.709    29.14s
+    50    0.713 ▼       40      8.6k
+  save  0000050_adapters.safetensors
+    75    0.543 ▼       40     13.0k
+   100    val 0.543    29.01s
+   100    0.511 ▼       41     17.4k
+  save  0000100_adapters.safetensors
+   125    0.403 ▼       40     21.7k
+   150    val 0.382    28.92s
+   150    0.411 ▲       42     26.1k
+  save  0000150_adapters.safetensors
+   175    0.351 ▼       40     30.4k
+   200    val 0.245    29.05s
+   200    0.279 ▼       37     34.8k
+  save  0000200_adapters.safetensors
+   225    0.294 ▲       40     39.1k
+   250    val 0.264    30.32s
+   250    0.273 ▼       39     43.4k
+  save  0000250_adapters.safetensors
+   275    0.238 ▼       33     47.8k
+   300    val 0.207    31.52s
+   300    0.194 ▼       36     52.1k
+  save  0000300_adapters.safetensors
+   325    0.194 ▼       29     56.5k
+   350    val 0.194    33.71s
+   350    0.131 ▼       29     60.8k
+  save  0000350_adapters.safetensors
+   375    0.114 ▼       35     65.1k
+   400    val 0.192    31.96s
+   400    0.102 ▼       33     69.5k
+  save  0000400_adapters.safetensors
+   425    0.105 ▲       29     73.8k
+   450    val 0.170    34.19s
+   450    0.085 ▼       34     78.1k
+  save  0000450_adapters.safetensors
+   475    0.082 ▼       27     82.5k
+   500    val 0.159    36.13s
+   500    0.080 ▼       29     86.8k
+  save  0000500_adapters.safetensors
+   525    0.081 ▲       29     91.2k
+   550    val 0.165    33.61s
+   550    0.065 ▼       30     95.5k
+  save  0000550_adapters.safetensors
+   575    0.075 ▲       32     99.9k
+   600    val 0.168    34.09s
+   600    0.078 ▲       33    104.2k
+  save  0000600_adapters.safetensors
+   625    0.070 ▼       29    108.5k
+   650    val 0.173    36.90s

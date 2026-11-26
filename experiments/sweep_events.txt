@@ -1,0 +1,8 @@
+2026-11-26 16:55:51  [early stop] run1_r16_lr1e4: val loss did not improve for 3 consecutive evals (best 0.1628 @ iter 550)
+2026-11-26 16:56:21  [best checkpoint] run1_r16_lr1e4: 0.1628 @ iter 550 -> experiments/run1_r16_lr1e4/best_adapter/ (from adapters/run1_r16_lr1e4/0000550_adapters.safetensors)
+2026-11-26 17:38:53  [early stop] run2_r8_lr2e4: val loss did not improve for 3 consecutive evals (best 0.1604 @ iter 300)
+2026-11-26 17:38:53  [best checkpoint] run2_r8_lr2e4: 0.1604 @ iter 300 -> experiments/run2_r8_lr2e4/best_adapter/ (from adapters/run2_r8_lr2e4/0000300_adapters.safetensors)
+2026-11-26 18:41:56  [early stop] run3_r32_lr5e5: val loss did not improve for 3 consecutive evals (best 0.1592 @ iter 500)
+2026-11-26 18:41:56  [best checkpoint] run3_r32_lr5e5: 0.1592 @ iter 500 -> experiments/run3_r32_lr5e5/best_adapter/ (from adapters/run3_r32_lr5e5/0000500_adapters.safetensors)
+2026-11-26 18:42:26  [sweep winner] run3_r32_lr5e5 (best_val_loss 0.1592 @ step 500)
+2026-11-26 18:42:26  [SWEEP DONE] All runs finished. Results: experiments/sweep_summary.csv

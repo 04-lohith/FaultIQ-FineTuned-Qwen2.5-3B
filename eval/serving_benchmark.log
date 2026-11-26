@@ -1,0 +1,27 @@
+server pid 25632, waiting for http://127.0.0.1:8000/health ...
+server healthy after 3.1s; benchmarking /classify
+  c=1  24 req  err 0%  P50 1089 ms  P95 1332 ms  0.87 req/s  35.1 tok/s agg  52.8 tok/s per req  queue 2 ms
+  c=2  24 req  err 0%  P50 2288 ms  P95 2759 ms  0.84 req/s  34.0 tok/s agg  51.5 tok/s per req  queue 1124 ms
+  c=4  24 req  err 0%  P50 4393 ms  P95 5130 ms  0.87 req/s  35.1 tok/s agg  53.1 tok/s per req  queue 3109 ms
+  c=8  24 req  err 0%  P50 8770 ms  P95 9557 ms  0.88 req/s  35.4 tok/s agg  53.8 tok/s per req  queue 6585 ms
+server stopped (rc=0), port 8000 released: True
+
+=== /classify serving benchmark ===
+conc   err   P50 ms   P95 ms   req/s  agg tok/s  tok/s/req  queue ms    acc
+   1    0%     1089     1332    0.87       35.1       52.8         2  95.8%
+   2    0%     2288     2759    0.84       34.0       51.5      1124  95.8%
+   4    0%     4393     5130    0.87       35.1       53.1      3109  95.8%
+   8    0%     8770     9557    0.88       35.4       53.8      6585  95.8%
+max sustainable concurrency (0% errors, P95 <= 5000 ms): 2
+
+/compare:
+  gold_benchmark #1  expected=Database connection failure  base=Network timeout              ft=Database connection failure  finetuned_wins  shape_ok=True
+  gold_benchmark #21 expected=Configuration error          base=Authentication failure       ft=Configuration error          finetuned_wins  shape_ok=True
+  test #2            expected=Memory exhaustion            base=Memory exhaustion            ft=Memory exhaustion            both_correct  shape_ok=True
+/v1/chat/completions:
+  faultiq, user message only         200 finish=stop usage={'prompt_tokens': 195, 'completion_tokens': 40, 'total_tokens': 235} json=True category=Database connection failure shape_ok=True
+  faultiq-base, user message only    200 finish=stop usage={'prompt_tokens': 195, 'completion_tokens': 41, 'total_tokens': 236} json=True category=Network timeout shape_ok=True
+  faultiq, explicit system prompt    200 finish=stop usage={'prompt_tokens': 132, 'completion_tokens': 39, 'total_tokens': 171} json=True category=Configuration error shape_ok=True
+negative: empty log -> 422=422, unknown model -> 404=404, bad expected_category -> 422=422
+
+endpoint checks passed: True | wrote eval/serving_benchmark.json, reports/serving_benchmark.md

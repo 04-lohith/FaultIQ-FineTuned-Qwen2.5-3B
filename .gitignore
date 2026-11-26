@@ -1,0 +1,26 @@
+# --- secrets & local environment ---------------------------------------------
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
+.claude/
+
+# --- large raw data (re-download with scripts/fetch_*.py) ---------------------
+raw_data/
+
+# --- experiment tracking -----------------------------------------------------
+wandb/
+
+# --- training checkpoints (hundreds of MB) -----------------------------------
+# adapters/ itself is tracked: the deployable 6.57 MB bundle (adapters.safetensors,
+# adapter_config.json, winner_metadata.json, README.md, ADAPTER_CARD.md).
+adapters/run*/
+experiments/*/best_adapter/
+experiments/*/adapters/
+experiments/*/dry_run/
+
+# --- build / reproduction outputs --------------------------------------------
+dist/
+eval/repro/

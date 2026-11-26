@@ -1,0 +1,20 @@
+[ok] 0. SYSTEM_PROMPT matches training data (1 distinct in data)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2122.03it/s]
+engine: loaded once in 1.9s, 64 LoRA layers, trained scale 2.0
+a. base-mode parity vs eval/base_results.json (LoRA scale 0.0, eval decoding)
+  [ok] base: 124/124 raw outputs identical
+a2. finetuned-mode parity vs eval/run2_r8_lr2e4_results.json
+  [ok] finetuned: 124/124 raw outputs identical
+a3. switch back to base: reproduce base outputs again
+  [ok] base again: 5/5 raw outputs identical
+  [ok] mlx_lm.load called 1x; same model object throughout
+b. gold #7 (true: Database connection failure)
+   unguarded: 256 tokens, truncated=True, category=Database connection failure, salvaged=True
+   guarded  : 58 tokens, truncated=False, category=Database connection failure, schema=True, needs_review=False
+   output   : {"category": "Database connection failure", "reason": "payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGHOURLOGMINUTELOGSECOND exited or failed to start.", "confidence": 0.91}
+  [ok] guardrails fix gold #7
+c. guarded finetuned on the full benchmark
+   test            acc 100.0% (unguarded 100.0%)  schema 100.0%  needs_review 0  truncated 0  max tokens 49  1399 ms  48.6 tok/s  changed outputs 7
+   gold_benchmark  acc 92.0% (unguarded 90.0%)  schema 100.0%  needs_review 0  truncated 0  max tokens 58  1556 ms  47.5 tok/s  changed outputs 12
+
+VERIFICATION PASSED -> eval/inference_verification.json

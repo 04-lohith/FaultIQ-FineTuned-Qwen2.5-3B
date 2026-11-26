@@ -1,0 +1,3374 @@
+{
+  "meta": {
+    "label": "run1_r16_lr1e4 (best_adapter)",
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "adapter_path": "experiments/run1_r16_lr1e4/best_adapter",
+    "max_tokens": 256,
+    "decoding": "greedy (make_sampler(temp=0.0))",
+    "limit": null,
+    "prompt": "apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)",
+    "labels": [
+      "Authentication failure",
+      "Database connection failure",
+      "Memory exhaustion",
+      "Network timeout",
+      "Configuration error"
+    ],
+    "started_at": "2026-11-26T13:35:15.064303+00:00",
+    "finished_at": "2026-11-26T13:37:57.985802+00:00",
+    "wall_clock_sec": 162.9,
+    "peak_memory_gb": 2.478
+  },
+  "datasets": {
+    "test": {
+      "summary": {
+        "n": 74,
+        "json_validity_strict": 0.9324324324324325,
+        "json_validity_lenient": 0.9324324324324325,
+        "schema_validity": 0.9324324324324325,
+        "invalid_category_rate": 0.06756756756756757,
+        "accuracy": 0.9324324324324325,
+        "macro_f1": 0.9565217391304348,
+        "weighted_f1": 0.9588719153936546,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9285714285714285,
+        "per_class": {
+          "Authentication failure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "Database connection failure": {
+            "precision": 1.0,
+            "recall": 0.6428571428571429,
+            "f1": 0.782608695652174,
+            "support": 14,
+            "tp": 9,
+            "fp": 0,
+            "fn": 5
+          },
+          "Memory exhaustion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "Network timeout": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "Configuration error": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "confusion_matrix": {
+          "rows_true": [
+            "Authentication failure",
+            "Database connection failure",
+            "Memory exhaustion",
+            "Network timeout",
+            "Configuration error"
+          ],
+          "cols_pred": [
+            "Authentication failure",
+            "Database connection failure",
+            "Memory exhaustion",
+            "Network timeout",
+            "Configuration error",
+            "INVALID"
+          ],
+          "matrix": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              15,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ]
+          ]
+        },
+        "predicted_distribution": {
+          "Configuration error": 15,
+          "Memory exhaustion": 15,
+          "Network timeout": 15,
+          "Database connection failure": 9,
+          "Authentication failure": 15,
+          "INVALID": 5
+        },
+        "avg_latency_sec": 1.2052693637705414,
+        "avg_generation_tps": 50.93135418250943,
+        "avg_prompt_tps": 374.41677419672834,
+        "avg_generation_tokens": 41.37837837837838,
+        "hit_max_tokens": 0,
+        "calibration": {
+          "n_with_confidence": 69,
+          "ece": 0.0895652173913053,
+          "mean_confidence": 0.9104347826086947,
+          "mean_confidence_correct": 0.9104347826086947,
+          "mean_confidence_incorrect": null
+        }
+      },
+      "examples": [
+        {
+          "idx": 1,
+          "input": "2018-01-11T16:49:21Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeImages | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'instance-id' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeImages was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.3795531670039054,
+          "prompt_tokens": 132,
+          "generation_tokens": 38,
+          "prompt_tps": 241.85988404001122,
+          "generation_tps": 53.29235431741568,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 2,
+          "input": "Nov 23 06:16:07 [loghub/linux] service=sshd | level=ERROR | msg=Out of Memory: Killed process <PID> (sshd).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated sshd because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0634180839988403,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 379.3293601456403,
+          "generation_tps": 52.23051645926848,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 3,
+          "input": "2025-11-03T18:16:07 [anomod/TT] service=ts-food-delivery-service | level=WARN | msg=Readiness probe failed: dial tcp <IP>:18957: i/o timeout",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ts-food-delivery-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ts-food-delivery-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.234625083001447,
+          "prompt_tokens": 134,
+          "generation_tokens": 46,
+          "prompt_tps": 371.4706390897805,
+          "generation_tps": 53.13698321625844,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 4,
+          "input": "2017-08-03T05:34:05Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeAddresses | identity=IAMUser | code=Client.InvalidParameterValue | msg=Invalid value 'ec2-35-165-182-7.us-west-2.compute.amazonaws.com' for PublicIp. Not a valid IPv4 address.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeAddresses was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeAddresses was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.120862791001855,
+          "prompt_tokens": 161,
+          "generation_tokens": 38,
+          "prompt_tps": 446.05756838698625,
+          "generation_tps": 50.56320033562727,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 5,
+          "input": "2024-01-20T07:20:37Z [rcaeval/re2ss] service=orders | level=WARN | msg=org.mongodb.driver.connection : Got socket exception on connection [connectionId{<ID>}] to orders-db:27017. All connections to orders-db:27017 will be closed.",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.197394417002215,
+          "prompt_tokens": 156,
+          "generation_tokens": 42,
+          "prompt_tps": 431.67498194064194,
+          "generation_tps": 50.736024732095565,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 6,
+          "input": "2025-11-04T02:03:23 [anomod/SN] service=ComposePostService | level=ERROR | msg=TSocket::open() getaddrinfo() <Host: user-service Port: 9090>Name or service not known",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.2513236660015536,
+          "prompt_tokens": 139,
+          "generation_tokens": 46,
+          "prompt_tps": 393.47167312520503,
+          "generation_tps": 51.69626254280343,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 7,
+          "input": "2017-03-01T19:21:33Z [cloudtrail] source=s3.amazonaws.com | event=GetBucketAcl | identity=IAMUser | code=AccessDenied | msg=Access Denied",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:GetBucketAcl, so S3 denied the request.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for s3:GetBucketAcl, so S3 denied the request.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.1870958340005018,
+          "prompt_tokens": 126,
+          "generation_tokens": 45,
+          "prompt_tps": 420.2654088163442,
+          "generation_tps": 51.1850184862296,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 8,
+          "input": "2017-02-28T07:55:52Z [cloudtrail] source=lambda.amazonaws.com | event=GetFunction202224v2 | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: lambda:GetFunction on resource: <ARN>",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for lambda:GetFunction202224v2, so Lambda denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for lambda:GetFunction202224v2, so Lambda denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.3276917920011329,
+          "prompt_tokens": 148,
+          "generation_tokens": 49,
+          "prompt_tps": 409.88742635836263,
+          "generation_tps": 51.13217994636041,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 9,
+          "input": "2024-01-21T07:16:37Z [rcaeval/re2ss] service=orders | level=WARN | msg=org.mongodb.driver.connection : Got socket exception on connection [connectionId{<ID>}] to orders-db:27017. All connections to orders-db:27017 will be closed.",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.220983792001789,
+          "prompt_tokens": 156,
+          "generation_tokens": 42,
+          "prompt_tps": 420.0706718780249,
+          "generation_tps": 49.92829494425888,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 10,
+          "input": "2017-08-28T06:30:19Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeSnapshots | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'StartTime' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1439373339962913,
+          "prompt_tokens": 132,
+          "generation_tokens": 39,
+          "prompt_tps": 358.36293361514794,
+          "generation_tps": 50.806410617931576,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 11,
+          "input": "2024-01-21T00:41:09Z [rcaeval/re2ss] service=front-end | level=ERROR | msg=Received response: \"upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: 111",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"front-end could not open a TCP connection to its upstream (connection refused/remote failure) during an injected network loss fault.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "front-end could not open a TCP connection to its upstream (connection refused/remote failure) during an injected network loss fault.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.2775250839986256,
+          "prompt_tokens": 147,
+          "generation_tokens": 46,
+          "prompt_tps": 399.50189125788415,
+          "generation_tps": 51.05078377589258,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 12,
+          "input": "2015-07-29T19:04:02 [loghub/zookeeper] service=RecvWorker | level=WARN | msg=Connection broken for id <ID>, my id = 1, error =",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker had its long-lived connection to the quorum broken.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ZooKeeper RecvWorker had its long-lived connection to the quorum broken.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.0445761660012067,
+          "prompt_tokens": 126,
+          "generation_tokens": 37,
+          "prompt_tps": 405.4519880290613,
+          "generation_tps": 50.99075674243829,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 13,
+          "input": "2017-03-01T22:07:51Z [cloudtrail] source=iam.amazonaws.com | event=GetRolePolicy | identity=IAMUser | code=NoSuchEntityException | msg=The role policy with name securityaudit cannot be found.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.278575374999491,
+          "prompt_tokens": 135,
+          "generation_tokens": 45,
+          "prompt_tps": 369.59067296619776,
+          "generation_tps": 49.71595617023441,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 14,
+          "input": "2018-02-24T11:49:13Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeSnapshots | identity=IAMUser | code=Client.InvalidParameterValue | msg=Value (<RESOURCE_ID>,) for parameter snapshotId is invalid. Expected: 'snap-...'.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.132365541998297,
+          "prompt_tokens": 144,
+          "generation_tokens": 39,
+          "prompt_tps": 401.2596957419902,
+          "generation_tps": 50.94049988545719,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 15,
+          "input": "2017-06-17T02:54:58Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeSnapshots | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'tag' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.231872000003932,
+          "prompt_tokens": 132,
+          "generation_tokens": 39,
+          "prompt_tps": 337.1840216903175,
+          "generation_tps": 46.84796528935958,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 16,
+          "input": "2018-01-22T12:29:25Z [cloudtrail] source=iam.amazonaws.com | event=GetRolePolicy | identity=IAMUser | code=NoSuchEntityException | msg=The role policy with name user cannot be found.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.2781985420006095,
+          "prompt_tokens": 134,
+          "generation_tokens": 45,
+          "prompt_tps": 360.6810944635992,
+          "generation_tps": 50.07361054423634,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 17,
+          "input": "2017-02-12T21:15:12Z [cloudtrail] source=s3.amazonaws.com | event=ListBuckets | identity=IAMUser | code=AccessDenied | msg=Access Denied",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2068409580024309,
+          "prompt_tokens": 125,
+          "generation_tokens": 45,
+          "prompt_tps": 394.1397722148248,
+          "generation_tps": 51.04685037406663,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 18,
+          "input": "2017-02-12T21:17:05Z [cloudtrail] source=s3.amazonaws.com | event=ListBuckets | identity=IAMUser | code=AccessDenied | msg=Access Denied",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2259035000024596,
+          "prompt_tokens": 125,
+          "generation_tokens": 45,
+          "prompt_tps": 403.27339791274534,
+          "generation_tps": 49.54707777563728,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 19,
+          "input": "Nov 21 12:41:10 [loghub/linux] service=httpd | level=ERROR | msg=httpd: page allocation failure. order:0, mode:0xd2",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd could not obtain a page because the zone was out of pages.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "httpd could not obtain a page because the zone was out of pages.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0852122500000405,
+          "prompt_tokens": 118,
+          "generation_tokens": 35,
+          "prompt_tps": 378.2022492597708,
+          "generation_tps": 45.93323038267504,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 20,
+          "input": "Nov 22 05:06:43 [loghub/linux] service=updatedb | level=ERROR | msg=Out of Memory: Killed process <PID> (updatedb).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1432573330021114,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 334.0564084209196,
+          "generation_tps": 49.6684788230889,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 21,
+          "input": "2025-11-04T02:09:17 [anomod/SN] service=ComposePostService | level=ERROR | msg=TSocket::open() getaddrinfo() <Host: user-service Port: 9090>Name or service not known",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.257951666993904,
+          "prompt_tokens": 139,
+          "generation_tokens": 46,
+          "prompt_tps": 384.2417132742292,
+          "generation_tps": 51.80482328348065,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 22,
+          "input": "2025-11-04T02:03:18 [anomod/SN] service=ComposePostService | level=ERROR | msg=TSocket::open() getaddrinfo() <Host: user-service Port: 9090>Name or service not known",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.440630000004603,
+          "prompt_tokens": 139,
+          "generation_tokens": 46,
+          "prompt_tps": 382.01173679705494,
+          "generation_tps": 43.142548555196484,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 23,
+          "input": "Nov 23 06:16:15 [loghub/linux] service=sshd | level=ERROR | msg=Out of Memory: Killed process <PID> (sshd).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated sshd because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.2920860840022215,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 309.90490483447974,
+          "generation_tps": 43.05288364416972,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 24,
+          "input": "Nov 30 00:36:25 [loghub/linux] service=portmap | level=ERROR | msg=Out of Memory: Killed process <PID> (portmap).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated portmap because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated portmap because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0850563750063884,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 368.88855823387723,
+          "generation_tps": 51.35612261292302,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 25,
+          "input": "Nov 23 06:15:44 [loghub/linux] service=sshd | level=ERROR | msg=Out of Memory: Killed process <PID> (sshd).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated sshd because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1393954170052893,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 369.286513867488,
+          "generation_tps": 47.94831419582853,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 26,
+          "input": "2015-07-29T19:24:37 [loghub/zookeeper] service=RecvWorker | level=WARN | msg=Connection broken for id <ID>, my id = 1, error =",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker had its long-lived connection to the quorum broken.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ZooKeeper RecvWorker had its long-lived connection to the quorum broken.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.0668259159938316,
+          "prompt_tokens": 126,
+          "generation_tokens": 37,
+          "prompt_tps": 390.1673698136521,
+          "generation_tps": 50.302865121748326,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 27,
+          "input": "2025-11-03T13:47:30Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-2.nacosdb-mysql.default on <IP>:53: no such host]",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's TCP lookup failed because the host \"..\", \"level\", \"msg\"} field is missing.\", \"confidence\": 0.95}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.3199518749970593,
+          "prompt_tokens": 162,
+          "generation_tokens": 46,
+          "prompt_tps": 378.83161431395337,
+          "generation_tps": 52.01411469036215,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 28,
+          "input": "2018-01-19T18:53:12Z [cloudtrail] source=iam.amazonaws.com | event=GetRolePolicy | identity=IAMUser | code=NoSuchEntityException | msg=The role with name AWSLambdaBasicExecutionRole cannot be found.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.2525730839988682,
+          "prompt_tokens": 137,
+          "generation_tokens": 45,
+          "prompt_tps": 375.29585297875593,
+          "generation_tps": 51.1596519752938,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 29,
+          "input": "2018-01-23T09:34:20Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeImages | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'block-device-mapping.snapshot.id' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeImages was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1151084580051247,
+          "prompt_tokens": 136,
+          "generation_tokens": 38,
+          "prompt_tps": 371.65493512560346,
+          "generation_tps": 51.24577528977866,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 30,
+          "input": "2025-11-03T14:09:54Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-0.nacosdb-mysql.default on <IP>:53: no such host]",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's TCP lookup failed because the host \"..\", \"level\", \"msg\"} field is missing.\", \"confidence\": 0.95}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.3658945830029552,
+          "prompt_tokens": 162,
+          "generation_tokens": 46,
+          "prompt_tps": 371.1641363585848,
+          "generation_tps": 49.907788146405004,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 31,
+          "input": "Nov 25 04:55:37 [loghub/linux] service=updatedb | level=ERROR | msg=Out of Memory: Killed process <PID> (updatedb).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0681653330029803,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 383.60912567723534,
+          "generation_tps": 51.64734620455743,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 32,
+          "input": "2017-02-28T15:03:59Z [cloudtrail] source=iam.amazonaws.com | event=ListPolicies | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:ListPolicies on resource: policy path /",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2038596249985858,
+          "prompt_tokens": 144,
+          "generation_tokens": 43,
+          "prompt_tps": 384.18039369488093,
+          "generation_tps": 52.3883396936873,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 33,
+          "input": "2017-03-01T19:21:39Z [cloudtrail] source=s3.amazonaws.com | event=GetBucketAcl | identity=IAMUser | code=AccessDenied | msg=Access Denied",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:GetBucketAcl, so S3 denied the request.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for s3:GetBucketAcl, so S3 denied the request.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.1774871660018107,
+          "prompt_tokens": 126,
+          "generation_tokens": 45,
+          "prompt_tps": 401.71552679442806,
+          "generation_tps": 52.59360747002083,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 34,
+          "input": "2018-01-18T18:28:26Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeVolumeAttribute | identity=IAMUser | code=Client.InvalidParameterValue | msg=Value (productcodes) for parameter attribute is invalid. Unknown attribute.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeVolumeAttribute was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeVolumeAttribute was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.105631500002346,
+          "prompt_tokens": 138,
+          "generation_tokens": 39,
+          "prompt_tps": 376.5728054416793,
+          "generation_tps": 53.35369281086467,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 35,
+          "input": "2015-07-29T19:53:10 [loghub/zookeeper] service=RecvWorker | level=WARN | msg=Connection broken for id 3, my id = 1, error =",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker had its socket to a peer or client closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ZooKeeper RecvWorker had its socket to a peer or client closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.0416477909966488,
+          "prompt_tokens": 126,
+          "generation_tokens": 36,
+          "prompt_tps": 400.4594159398531,
+          "generation_tps": 50.08742398138758,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 36,
+          "input": "2025-11-03T17:37:38Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-1.nacosdb-mysql.default on <IP>:53: no such host]",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's TCP lookup failed because the host \"..\", \"level\", \"msg\"} field is missing.\", \"confidence\": 0.95}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.3328264579977258,
+          "prompt_tokens": 162,
+          "generation_tokens": 46,
+          "prompt_tps": 368.9628597268059,
+          "generation_tps": 51.927805674923164,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 37,
+          "input": "2017-03-01T00:02:50Z [cloudtrail] source=iam.amazonaws.com | event=CreateAccountAlias | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:CreateAccountAlias",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:CreateAccountAlias, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:CreateAccountAlias, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.1922942499950295,
+          "prompt_tokens": 138,
+          "generation_tokens": 43,
+          "prompt_tps": 382.6069561540769,
+          "generation_tps": 52.200646762741364,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 38,
+          "input": "2018-01-11T16:49:28Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeImages | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'instance-ids' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeImages was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1030022089980775,
+          "prompt_tokens": 133,
+          "generation_tokens": 38,
+          "prompt_tps": 361.20994533548145,
+          "generation_tps": 52.29019890788604,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 39,
+          "input": "2025-11-03T18:32:07 [anomod/TT] service=ts-contacts-service | level=WARN | msg=Readiness probe failed: dial tcp <IP>:12347: i/o timeout",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ts-contacts-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ts-contacts-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.2152081660024123,
+          "prompt_tokens": 133,
+          "generation_tokens": 44,
+          "prompt_tps": 367.5624735363347,
+          "generation_tps": 52.04926484682894,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 40,
+          "input": "2018-04-16T06:59:21Z [cloudtrail] source=iam.amazonaws.com | event=DeleteAccessKey | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:DeleteAccessKey on resource: user nullbackup",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:DeleteAccessKey, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:DeleteAccessKey, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2233263329981128,
+          "prompt_tokens": 144,
+          "generation_tokens": 43,
+          "prompt_tps": 383.69845598856324,
+          "generation_tps": 51.19286311885292,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 41,
+          "input": "Nov 22 07:36:43 [loghub/linux] service=httpd | level=ERROR | msg=httpd: page allocation failure. order:0, mode:0x50",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd could not obtain a page allocation because the system was out of that resource.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "httpd could not obtain a page allocation because the system was out of that resource.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0183854160059127,
+          "prompt_tokens": 119,
+          "generation_tokens": 37,
+          "prompt_tps": 396.2137164632954,
+          "generation_tps": 52.08392902861465,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 42,
+          "input": "2024-01-18T22:21:30Z [rcaeval/re2ss] service=front-end | level=ERROR | msg=Received response: \"upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: 111",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"front-end could not open a TCP connection to its upstream (connection refused/remote failure) during an injected network loss fault.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "front-end could not open a TCP connection to its upstream (connection refused/remote failure) during an injected network loss fault.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.2662490410002647,
+          "prompt_tokens": 147,
+          "generation_tokens": 46,
+          "prompt_tps": 395.8475942817229,
+          "generation_tps": 51.85881437777502,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 43,
+          "input": "2025-11-04T02:21:05 [anomod/SN] service=ComposePostService | level=ERROR | msg=TSocket::open() getaddrinfo() <Host: user-service Port: 9090>Name or service not known",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.2611227919987869,
+          "prompt_tokens": 139,
+          "generation_tokens": 46,
+          "prompt_tps": 374.8790576766926,
+          "generation_tps": 52.12866012390724,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 44,
+          "input": "2024-01-20T01:23:26Z [rcaeval/re2ss] service=catalogue | level=WARN | msg=ts=2024-01-20T01:23:26Z caller=server.go:94 err=\"database connection error",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "catalogue could not open a connection to its MySQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0367896250027115,
+          "prompt_tokens": 148,
+          "generation_tokens": 33,
+          "prompt_tps": 393.3154529236409,
+          "generation_tps": 50.60149972046093,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 45,
+          "input": "Nov 21 06:04:23 [loghub/linux] service=updatedb | level=ERROR | msg=Out of Memory: Killed process <PID> (updatedb).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0496292919997359,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 384.3605240181749,
+          "generation_tps": 52.87898982150608,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 46,
+          "input": "2024-01-20T13:55:24Z [rcaeval/re2ss] service=orders | level=WARN | msg=org.mongodb.driver.connection : Got socket exception on connection [connectionId{<ID>}] to orders-db:27017. All connections to orders-db:27017 will be closed.",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.1866209169966169,
+          "prompt_tokens": 156,
+          "generation_tokens": 42,
+          "prompt_tps": 423.1599601839686,
+          "generation_tps": 51.872977281738876,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 47,
+          "input": "2017-03-01T23:53:13Z [cloudtrail] source=iam.amazonaws.com | event=ListGroupsForUser | identity=AssumedRole | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:ListGroupsForUser on resource: user flaws",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2097992499984684,
+          "prompt_tokens": 146,
+          "generation_tokens": 44,
+          "prompt_tps": 394.0735122592502,
+          "generation_tps": 52.92851570799255,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 48,
+          "input": "2025-11-03T14:42:24Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-2.nacosdb-mysql.default on <IP>:53: no such host]",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's TCP lookup failed because the host \"..\", \"level\", \"msg\"} field is missing.\", \"confidence\": 0.95}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.3101544589953846,
+          "prompt_tokens": 162,
+          "generation_tokens": 46,
+          "prompt_tps": 372.04168043894134,
+          "generation_tps": 53.088140540099175,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 49,
+          "input": "2025-11-04T02:15:11 [anomod/SN] service=ComposePostService | level=ERROR | msg=TSocket::open() getaddrinfo() <Host: user-service Port: 9090>Name or service not known",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.2565142919993377,
+          "prompt_tokens": 139,
+          "generation_tokens": 46,
+          "prompt_tps": 373.6199661104939,
+          "generation_tps": 52.50233052439289,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 50,
+          "input": "Nov 23 06:15:38 [loghub/linux] service=sshd | level=ERROR | msg=Out of Memory: Killed process <PID> (sshd).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated sshd because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0673926249946817,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 375.1752621599406,
+          "generation_tps": 52.19948031375572,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 51,
+          "input": "2017-02-28T07:55:45Z [cloudtrail] source=lambda.amazonaws.com | event=GetFunction202224v2 | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: lambda:GetFunction on resource: <ARN>",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for lambda:GetFunction202224v2, so Lambda denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for lambda:GetFunction202224v2, so Lambda denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.3238980840033037,
+          "prompt_tokens": 148,
+          "generation_tokens": 49,
+          "prompt_tps": 386.7378103622098,
+          "generation_tps": 52.51856672001897,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 52,
+          "input": "Nov 22 07:35:50 [loghub/linux] service=httpd | level=ERROR | msg=httpd: page allocation failure. order:0, mode:0x1d2",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd could not obtain a page allocation because the system was out of that resource.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "httpd could not obtain a page allocation because the system was out of that resource.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0348423329996876,
+          "prompt_tokens": 120,
+          "generation_tokens": 37,
+          "prompt_tps": 380.45668092513546,
+          "generation_tps": 52.004355013051594,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 53,
+          "input": "2024-01-20T01:17:08Z [rcaeval/re2ss] service=catalogue | level=WARN | msg=ts=2024-01-20T01:17:07Z caller=server.go:94 err=\"database connection error",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "catalogue could not open a connection to its MySQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0104549589959788,
+          "prompt_tokens": 148,
+          "generation_tokens": 33,
+          "prompt_tps": 393.8658502220047,
+          "generation_tps": 52.6549951361198,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 54,
+          "input": "2024-01-18T19:48:39Z [rcaeval/re2ss] service=orders | level=WARN | msg=org.mongodb.driver.connection : Got socket exception on connection [connectionId{<ID>}] to orders-db:27017. All connections to orders-db:27017 will be closed.",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "orders hit a socket exception on its pooled MongoDB connection to orders-db, and all pooled connections were closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.2436877500003902,
+          "prompt_tokens": 156,
+          "generation_tokens": 42,
+          "prompt_tps": 406.95824617732205,
+          "generation_tps": 49.32730863550964,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 55,
+          "input": "Dec 6 12:02:46 [loghub/linux] service=diskcheck | level=ERROR | msg=Out of Memory: Killed process <PID> (diskcheck).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated diskcheck because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated diskcheck because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0688036249994184,
+          "prompt_tokens": 116,
+          "generation_tokens": 39,
+          "prompt_tps": 369.7116886217031,
+          "generation_tps": 52.185702823524046,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 56,
+          "input": "2017-03-10T19:40:42Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeSnapshots | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'null' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1089751249965047,
+          "prompt_tokens": 132,
+          "generation_tokens": 39,
+          "prompt_tps": 361.41902209056633,
+          "generation_tps": 53.03440964288166,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 57,
+          "input": "2017-11-29T04:26:36Z [cloudtrail] source=ec2.amazonaws.com | event=GetConsoleScreenshot | identity=IAMUser | code=Client.UnauthorizedOperation | msg=You are not authorized to perform this operation. Encoded authorization failure message: 6GmJXXcdZR1fyvfQ0vAS3m9BQrp1eskgDjdgtw7R92MOWy2YcYr7tEMU4FD2paeKv-pTLnAuzedI_yNebi5ywNi5GUI8ApcfbNtleTdOaQbEZqJ9qZVcJz1VOmmeqWFooL0BuBBLQv6pEUxjbt84aO_x3FI2yVCYxgea3horrHvrIzX4UKikfcY7YVgWkzwTb3knzMxmFUMzJuYO2_DuTt6OabuWSi99TXXcldvoPpTDp4wcso5Iv7pBMshZYCYdAZ_WEu4kFxOMIFdu1qy3h3E1WPuGQVzayZsst770flt_r_L7c3QqmqSswvRPTl4JjM9vdRE8d80t6C2XGKE9uYSrpJULSOhsokCQQ_DWaUMyRWeilM2xMBwybiU5ojy2ySHZ9_UYwv8IMiejTnAsWoHKgxyuKZ85S8-q3RYuzWELGZ8p9ztr2E2daJzr7VdmFxt0D05WrJygCU0Ij7JPMiLBCJA3PUVCM5BSIyW2iZyJMLEuMUIcCCGCJ2XNcBsrIbvQVYx7TC7GFaLFry5nWys9wLW27pRX7_NcnSds8geziIaI9ZOoUzEsJfZHopCLrReAWYlcYCMhpkVv_WV-GCw0nti7UQeTKP6YHHH5ecnwpVjqWGi1EA5L8YSV7SB93gZJ9PRpT9N9T0z4I2XtoRYlWVlNFcI4Zy1EtvqnHx4JCdQ",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The caller's IAM policy does not authorize ec2:GetConsoleScreenshot, so EC2 rejected the operation as unauthorized.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The caller's IAM policy does not authorize ec2:GetConsoleScreenshot, so EC2 rejected the operation as unauthorized.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 2.334303000003274,
+          "prompt_tokens": 648,
+          "generation_tokens": 44,
+          "prompt_tps": 446.78539459893767,
+          "generation_tps": 50.3090121307265,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 58,
+          "input": "2024-01-18T18:32:55Z [rcaeval/re2ss] service=catalogue | level=WARN | msg=ts=2024-01-18T18:32:54Z caller=server.go:94 err=\"database connection error",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "catalogue could not open a connection to its MySQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0106920420003007,
+          "prompt_tokens": 148,
+          "generation_tokens": 33,
+          "prompt_tps": 392.47387223498384,
+          "generation_tps": 52.77211867458111,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 59,
+          "input": "2017-02-28T06:57:38Z [cloudtrail] source=ec2.amazonaws.com | event=DescribeSnapshots | identity=IAMUser | code=Client.InvalidParameterValue | msg=The filter 'Description' is invalid",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1365264170017326,
+          "prompt_tokens": 132,
+          "generation_tokens": 39,
+          "prompt_tps": 349.3384296272033,
+          "generation_tps": 51.9881697799731,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 60,
+          "input": "2018-01-23T12:43:55Z [cloudtrail] source=iam.amazonaws.com | event=GetRolePolicy | identity=IAMUser | code=NoSuchEntityException | msg=The role with name SecurityAudit cannot be found.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.2319589580001775,
+          "prompt_tokens": 134,
+          "generation_tokens": 45,
+          "prompt_tps": 359.83659658416246,
+          "generation_tps": 52.85696289174185,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 61,
+          "input": "2024-01-20T01:18:18Z [rcaeval/re2ss] service=catalogue | level=WARN | msg=ts=2024-01-20T01:18:17Z caller=server.go:94 err=\"database connection error",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "catalogue could not open a connection to its MySQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0070231659992714,
+          "prompt_tokens": 148,
+          "generation_tokens": 33,
+          "prompt_tps": 394.13029946741966,
+          "generation_tps": 52.95432653051672,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 62,
+          "input": "2017-03-11T18:29:46Z [cloudtrail] source=cloudformation.amazonaws.com | event=DescribeAccountLimits | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: cloudformation:DescribeAccountLimits",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.2590915830005542,
+          "prompt_tokens": 140,
+          "generation_tokens": 45,
+          "prompt_tps": 376.4951395207138,
+          "generation_tps": 51.19021754817163,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 63,
+          "input": "2025-11-03T15:06:26Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-1.nacosdb-mysql.default on <IP>:53: no such host]",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's TCP lookup failed because the host \"..\", \"level\", \"msg\"} field is missing.\", \"confidence\": 0.95}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.3357493749936111,
+          "prompt_tokens": 162,
+          "generation_tokens": 46,
+          "prompt_tps": 360.8292393166085,
+          "generation_tps": 52.36546275829758,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 64,
+          "input": "Nov 21 03:46:54 [loghub/linux] service=xfs | level=ERROR | msg=Out of Memory: Killed process <PID> (xfs).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated xfs because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated xfs because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0740225830013514,
+          "prompt_tokens": 116,
+          "generation_tokens": 39,
+          "prompt_tps": 371.3024794866123,
+          "generation_tps": 51.75882973274833,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 65,
+          "input": "Nov 21 04:20:37 [loghub/linux] service=htt_server | level=ERROR | msg=Out of Memory: Killed process <PID> (htt_server).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated htt_server because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated htt_server because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.0679331670035026,
+          "prompt_tokens": 117,
+          "generation_tokens": 39,
+          "prompt_tps": 385.7910733988258,
+          "generation_tps": 51.5215167884343,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 66,
+          "input": "2025-11-03T15:14:36 [anomod/TT] service=ts-rebook-service | level=WARN | msg=Readiness probe failed: dial tcp <IP>:18886: i/o timeout",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ts-rebook-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ts-rebook-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.2608255000013742,
+          "prompt_tokens": 133,
+          "generation_tokens": 44,
+          "prompt_tps": 328.6859755972982,
+          "generation_tps": 51.874427925887105,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 67,
+          "input": "2017-03-01T18:22:15Z [cloudtrail] source=iam.amazonaws.com | event=GetRolePolicy | identity=IAMUser | code=NoSuchEntityException | msg=The role policy with name list_apigateways cannot be found.",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.3626297910013818,
+          "prompt_tokens": 137,
+          "generation_tokens": 45,
+          "prompt_tps": 309.0549432570388,
+          "generation_tps": 49.435478854951,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 68,
+          "input": "2017-03-02T00:06:33Z [cloudtrail] source=iam.amazonaws.com | event=ListPolicies | identity=AssumedRole | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:ListPolicies on resource: policy path /",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.3026535830067587,
+          "prompt_tokens": 145,
+          "generation_tokens": 43,
+          "prompt_tps": 356.0393692376879,
+          "generation_tps": 48.47924776826,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 69,
+          "input": "2015-07-30T17:52:32 [loghub/zookeeper] service=RecvWorker | level=WARN | msg=Connection broken for id 2, my id = 3, error =",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker had its socket to a peer or client closed.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ZooKeeper RecvWorker had its socket to a peer or client closed.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.0852922089979984,
+          "prompt_tokens": 126,
+          "generation_tokens": 36,
+          "prompt_tps": 346.3985777038267,
+          "generation_tps": 50.45254298356551,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 70,
+          "input": "Dec 3 05:40:21 [loghub/linux] service=updatedb | level=ERROR | msg=Out of Memory: Killed process <PID> (updatedb).",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1684933750002529,
+          "prompt_tokens": 116,
+          "generation_tokens": 39,
+          "prompt_tps": 326.5231442592167,
+          "generation_tps": 48.49489919004041,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 71,
+          "input": "2017-03-11T18:20:55Z [cloudtrail] source=cloudformation.amazonaws.com | event=DescribeAccountLimits | identity=IAMUser | code=AccessDenied | msg=User: <ARN> is not authorized to perform: cloudformation:DescribeAccountLimits",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.369465666997712,
+          "prompt_tokens": 140,
+          "generation_tokens": 45,
+          "prompt_tps": 313.691836426007,
+          "generation_tps": 49.17386986207172,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 72,
+          "input": "2017-03-01T23:53:00Z [cloudtrail] source=iam.amazonaws.com | event=ListGroupsForUser | identity=AssumedRole | code=AccessDenied | msg=User: <ARN> is not authorized to perform: iam:ListGroupsForUser on resource: user flaws",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.428096416995686,
+          "prompt_tokens": 146,
+          "generation_tokens": 44,
+          "prompt_tps": 303.15703752407376,
+          "generation_tps": 46.90609027616119,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 73,
+          "input": "2015-07-29T19:29:07 [loghub/zookeeper] service=RecvWorker | level=WARN | msg=Connection broken for id <ID>, my id = 2, error =",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker had its long-lived connection to the quorum broken.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ZooKeeper RecvWorker had its long-lived connection to the quorum broken.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.1557408340013353,
+          "prompt_tokens": 126,
+          "generation_tokens": 37,
+          "prompt_tps": 307.35714879743875,
+          "generation_tps": 50.16321408383596,
+          "finish_reason": "stop",
+          "meta": {}
+        },
+        {
+          "idx": 74,
+          "input": "2024-01-20T01:47:07Z [rcaeval/re2ss] service=catalogue | level=WARN | msg=ts=2024-01-20T01:47:07Z caller=server.go:94 err=\"database connection error",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "catalogue could not open a connection to its MySQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.115980667003896,
+          "prompt_tokens": 148,
+          "generation_tokens": 33,
+          "prompt_tps": 329.297675364312,
+          "generation_tps": 50.16661396611309,
+          "finish_reason": "stop",
+          "meta": {}
+        }
+      ]
+    },
+    "gold_benchmark": {
+      "summary": {
+        "n": 50,
+        "json_validity_strict": 0.98,
+        "json_validity_lenient": 0.98,
+        "schema_validity": 0.98,
+        "invalid_category_rate": 0.04,
+        "accuracy": 0.86,
+        "macro_f1": 0.8751515151515152,
+        "weighted_f1": 0.875151515151515,
+        "macro_precision": 0.9016666666666667,
+        "macro_recall": 0.86,
+        "per_class": {
+          "Authentication failure": {
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7777777777777777,
+            "support": 10,
+            "tp": 7,
+            "fp": 1,
+            "fn": 3
+          },
+          "Database connection failure": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 10,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2
+          },
+          "Memory exhaustion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "Network timeout": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 10,
+            "tp": 10,
+            "fp": 2,
+            "fn": 0
+          },
+          "Configuration error": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8000000000000002,
+            "support": 10,
+            "tp": 8,
+            "fp": 2,
+            "fn": 2
+          }
+        },
+        "confusion_matrix": {
+          "rows_true": [
+            "Authentication failure",
+            "Database connection failure",
+            "Memory exhaustion",
+            "Network timeout",
+            "Configuration error"
+          ],
+          "cols_pred": [
+            "Authentication failure",
+            "Database connection failure",
+            "Memory exhaustion",
+            "Network timeout",
+            "Configuration error",
+            "INVALID"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              8,
+              1
+            ]
+          ]
+        },
+        "predicted_distribution": {
+          "Database connection failure": 8,
+          "Network timeout": 12,
+          "INVALID": 2,
+          "Configuration error": 10,
+          "Authentication failure": 8,
+          "Memory exhaustion": 10
+        },
+        "avg_latency_sec": 1.4738375899402307,
+        "avg_generation_tps": 48.805171452082256,
+        "avg_prompt_tps": 271.5099352612216,
+        "avg_generation_tokens": 39.16,
+        "hit_max_tokens": 0,
+        "calibration": {
+          "n_with_confidence": 49,
+          "ece": 0.04877551020408133,
+          "mean_confidence": 0.9263265306122446,
+          "mean_confidence_correct": 0.9279069767441859,
+          "mean_confidence_incorrect": 0.915
+        },
+        "accuracy_by_trap_type": {
+          "Boundary Trap": {
+            "n": 20,
+            "accuracy": 0.9
+          },
+          "Implicit Clue": {
+            "n": 15,
+            "accuracy": 0.8
+          },
+          "Multi-line Cloud Log": {
+            "n": 15,
+            "accuracy": 0.8666666666666667
+          }
+        }
+      },
+      "examples": [
+        {
+          "idx": 1,
+          "input": "2026-03-04T09:12:44.218Z level=error service=order-svc msg=\"startup db ping failed\" err=\"failed to connect to `host=<IP> user=orders database=orders`: dial error (dial tcp <IP>:5432: i/o timeout)\" attempt=3/5",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"order-svc timed out dialing its MySQL upstream.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "order-svc timed out dialing its MySQL upstream.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.1012833330023568,
+          "prompt_tokens": 155,
+          "generation_tokens": 33,
+          "prompt_tps": 341.0650896789452,
+          "generation_tps": 51.73585220941767,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 2,
+          "input": "pymongo.errors.ServerSelectionTimeoutError: <IP>:27017: timed out (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: <UUID>, topology_type: Unknown, servers: [<ServerDescription ('<IP>', 27017) server_type: Unknown, rtt: None, error=NetworkTimeout('<IP>:27017: timed out')>]>",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"pymongo timed out connecting to MongoDB because the connection attempt failed.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "pymongo timed out connecting to MongoDB because the connection attempt failed.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.3352924170030747,
+          "prompt_tokens": 195,
+          "generation_tokens": 36,
+          "prompt_tps": 317.0774025525534,
+          "generation_tps": 50.56097819629243,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 3,
+          "input": "[ioredis] Unhandled error event: Error: connect ETIMEDOUT\n    at Socket.<anonymous> (/srv/app/node_modules/ioredis/built/Redis.js:170:41) {errorno: 'ETIMEDOUT', code: 'ETIMEDOUT', syscall: 'connect', host: 'sessions-cache.<RESOURCE_ID>.cache.amazonaws.com', port: 6379}",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"ioredis timed out connecting to its Redis connection.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "ioredis timed out connecting to its Redis connection.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.1264073330021347,
+          "prompt_tokens": 163,
+          "generation_tokens": 32,
+          "prompt_tps": 325.43352891949195,
+          "generation_tps": 51.859567235133746,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 4,
+          "input": "HikariPool-2 - Exception during pool initialization.\ncom.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.\nCaused by: java.net.SocketTimeoutException: Connect timed out (<IP>:3306)",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"HikariCP could not open a TCP connection to MySQL because the socket timed out.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "HikariCP could not open a TCP connection to MySQL because the socket timed out.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.2063285409967648,
+          "prompt_tokens": 148,
+          "generation_tokens": 40,
+          "prompt_tps": 371.60203023445655,
+          "generation_tps": 50.02856574804085,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 5,
+          "input": "2026-02-11 03:14:07.552 UTC [8] LOG S-<RESOURCE_ID>: orders/app_rw@<IP>:5432 closing because: server conn crashed? (age=4s)",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"orders/app_rw's client found the server's connection crashed (server conn reset), so the DB closing was not an error.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "orders/app_rw's client found the server's connection crashed (server conn reset), so the DB closing was not an error.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.3881061249994673,
+          "prompt_tokens": 133,
+          "generation_tokens": 46,
+          "prompt_tps": 316.0917439498001,
+          "generation_tps": 47.965608624956126,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 6,
+          "input": "2026-02-11 03:44:19.004 UTC [8] LOG C-<RESOURCE_ID>: ledger/app@<IP>:40912 closing because: client_idle_timeout (age=1800s) | ledger-worker next query on reused socket: SSL connection has been closed unexpectedly",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ledger-app closed the TLS socket before the ledger-worker accepted the handshake.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ledger-app closed the TLS socket before the ledger-worker accepted the handshake.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": 0.9,
+          "latency_sec": 1.3067099580002832,
+          "prompt_tokens": 150,
+          "generation_tokens": 34,
+          "prompt_tps": 245.48048296620632,
+          "generation_tps": 49.4788141111353,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 7,
+          "input": "2026-02-11 04:02:55.871 UTC [8] LOG S-<RESOURCE_ID>: payments/app_rw@<IP>:5432 closing because: connect failed (age=0s) | stats: 0 xacts/s, 0 queries/s, avg wait 29873214 us",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"payments/postgresql could not open a connection to LOG_S because the cluster accept socket handshake failed.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "payments/postgresql could not open a connection to LOG_S because the cluster accept socket handshake failed.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.2829774160054512,
+          "prompt_tokens": 157,
+          "generation_tokens": 41,
+          "prompt_tps": 333.51502041973345,
+          "generation_tps": 50.98482315500292,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 8,
+          "input": "***************************\nAPPLICATION FAILED TO START\n***************************\norg.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)\nCaused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment]\n\tat org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:276)\nCaused by: org.postgresql.util.PSQLException: Connection to <IP>:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"The embedded PostgreSQL driver could not connect to the server because the host \".., 0.9}",
+          "parsed": null,
+          "strict_json": false,
+          "lenient_json": false,
+          "schema_ok": false,
+          "pred": "INVALID",
+          "true": "Database connection failure",
+          "correct": false,
+          "confidence": null,
+          "latency_sec": 1.4594884999969508,
+          "prompt_tokens": 266,
+          "generation_tokens": 33,
+          "prompt_tps": 325.2439430141363,
+          "generation_tps": 52.194398829768716,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 9,
+          "input": "Name:             billing-api-<POD_ID>\nNamespace:        payments\nStatus:           Running\nContainers:\n  api:\n    State:          Waiting\n      Reason:       CrashLoopBackOff\n    Last State:     Terminated\n      Reason:       Error\n      Exit Code:    1\n    Restart Count:  9\nEvents:\n  Warning  BackOff  2m (x41 over 12m)  kubelet  Back-off restarting failed container api\n--- kubectl logs --previous (tail) ---\ndjango.db.utils.OperationalError: connection to server at \"billing-db.<RESOURCE_ID>.eu-west-1.rds.amazonaws.com\" (<IP>), port 5432 failed: Connection timed out\n\tIs the server running on that host and accepting TCP/IP connections?",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"The billing-api container could not establish a TCP connection with its RDS PostgreSQL database.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "The billing-api container could not establish a TCP connection with its RDS PostgreSQL database.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.4015335000003688,
+          "prompt_tokens": 246,
+          "generation_tokens": 38,
+          "prompt_tps": 377.0333795242469,
+          "generation_tps": 51.35261781813087,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 10,
+          "input": "[2026-01-29 22:10:31,117: ERROR/ForkPoolWorker-3] Task reports.rebuild_index[<UUID>] raised unexpected: Retry in 60s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/celery/app/trace.py\", line 453, in trace_task\n    R = retval = fun(*args, **kwargs)\n  File \"/app/reports/tasks.py\", line 88, in rebuild_index\n    for doc in coll.find({\"stale\": True}, batch_size=500):\n  File \"/usr/local/lib/python3.12/site-packages/pymongo/cursor.py\", line 1264, in next\n    if len(self.__data) or self._refresh():\npymongo.errors.AutoReconnect: <IP>:27017: [Errno 104] Connection reset by peer (configured timeouts: socketTimeoutMS: 20000.0ms)",
+          "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"reports.rebuild_index lost its MongoDB connection because the driver automatically closed the socket.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Database connection failure",
+            "reason": "reports.rebuild_index lost its MongoDB connection because the driver automatically closed the socket.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Database connection failure",
+          "true": "Database connection failure",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.578300291999767,
+          "prompt_tokens": 304,
+          "generation_tokens": 37,
+          "prompt_tps": 356.66545967251267,
+          "generation_tps": 51.57919462569619,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 11,
+          "input": "h2 2026-03-02T17:41:09.623Z app/storefront-alb/<RESOURCE_ID> <IP>:51234 <IP>:8080 0.001 -1 -1 504 - 812 202 \"GET https://shop.example.com:443/api/v2/recommendations HTTP/2.0\" \"Mozilla/5.0\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 targetgroup/recs-tg/<RESOURCE_ID> \"Root=1-<UUID>\" \"shop.example.com\" \"-\" 0 2026-03-02T17:40:09.622Z \"forward\" \"-\" \"-\" \"<IP>:8080\" \"-\" \"-\" \"-\"",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"The request to shop.example.com exceeded targetgroup recs-tg's idle timeout.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "The request to shop.example.com exceeded targetgroup recs-tg's idle timeout.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.5527003749957657,
+          "prompt_tokens": 268,
+          "generation_tokens": 37,
+          "prompt_tps": 322.9468823970781,
+          "generation_tps": 51.82910333712,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 12,
+          "input": "[ERROR] plugin/errors: 2 api.partner-bank.example. A: read udp <IP>:46031-><IP>:53: i/o timeout",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"A timed out reading a UDP reply from its upstream DNS resolver to the partner-bank domain.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "A timed out reading a UDP reply from its upstream DNS resolver to the partner-bank domain.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.1381459580006776,
+          "prompt_tokens": 111,
+          "generation_tokens": 40,
+          "prompt_tps": 326.5958636809706,
+          "generation_tps": 50.667165217992924,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 13,
+          "input": "[2026-03-02 11:04:18.552][31][warning][router] [source/common/router/router.cc:1107] [C4821][S1189] upstream request timeout; cluster=outbound|8080||inventory.prod.svc.cluster.local route=default timeout=15s",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"The router timed out waiting for an outbound response from inventory.prod.svc.cluster.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "The router timed out waiting for an outbound response from inventory.prod.svc.cluster.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.1954555420015822,
+          "prompt_tokens": 158,
+          "generation_tokens": 37,
+          "prompt_tps": 356.3086647844365,
+          "generation_tps": 49.762830818982856,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 14,
+          "input": "checkout-svc: failed to reserve stock: rpc error: code = DeadlineExceeded desc = context deadline exceeded (method=/inventory.v1.InventoryService/Reserve, peer=inventory.prod.svc.cluster.local:50051, elapsed=2.0004s)",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"The gRPC call to inventory.v1.InventoryService/Reserve exceeded its 2 s deadline.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "The gRPC call to inventory.v1.InventoryService/Reserve exceeded its 2 s deadline.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.368315125000663,
+          "prompt_tokens": 134,
+          "generation_tokens": 41,
+          "prompt_tps": 246.23916760043974,
+          "generation_tps": 50.271268115358374,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 15,
+          "input": "tls client: sent ClientHello to <IP>:443 (SNI=api.partner.example, TLSv1.3, 3 key shares); no ServerHello received after 10.000s; handshake abandoned, retrying via secondary endpoint",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"api.partner.example did not respond to its TLS ClientHello within the handshake timeout.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "api.partner.example did not respond to its TLS ClientHello within the handshake timeout.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.1497584160024417,
+          "prompt_tokens": 129,
+          "generation_tokens": 37,
+          "prompt_tps": 330.0200564732169,
+          "generation_tps": 49.328600550184525,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 16,
+          "input": "kernel: ledger-sync[<PID>]: SYN to <IP>:8443 retransmitted 6 times (1s,2s,4s,8s,16s,32s); socket left SYN_SENT; connect() gave up after 63s",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"ledger-sync's TCP connect to port:8443 retransmitted many times and the kernel gave up.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "ledger-sync's TCP connect to port:8443 retransmitted many times and the kernel gave up.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.3841126250044908,
+          "prompt_tokens": 134,
+          "generation_tokens": 44,
+          "prompt_tps": 276.6104450013825,
+          "generation_tps": 49.36115170752782,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 17,
+          "input": "mtr --report payments-gw.internal (<IP>): hop 4 <IP> Loss% 0.0 | hop 5 ??? Loss% 100.0 | hop 6-9 ??? | http client: POST https://payments-gw.internal/v1/charge abandoned after 30000 ms, 0 bytes received",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"A packet loss at payments-gw internal hop 4 left no response for mtr.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "A packet loss at payments-gw internal hop 4 left no response for mtr.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.3872004160002689,
+          "prompt_tokens": 147,
+          "generation_tokens": 39,
+          "prompt_tps": 287.9483107153323,
+          "generation_tps": 44.94858785730332,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 18,
+          "input": "com.netflix.hystrix.exception.HystrixRuntimeException: PricingClient#quote(QuoteRequest) failed and no fallback available.\n\tat com.netflix.hystrix.AbstractCommand$22.call(AbstractCommand.java:822)\n\tat rx.internal.operators.OperatorOnErrorResumeNextViaFunction$4.onError(OperatorOnErrorResumeNextViaFunction.java:140)\nCaused by: feign.RetryableException: Read timed out executing POST http://pricing/v1/quote\n\tat feign.FeignException.errorExecuting(FeignException.java:249)\nCaused by: java.net.SocketTimeoutException: Read timed out\n\tat java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"A Feign client timed out reading the response from pricing.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "A Feign client timed out reading the response from pricing.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.708995415996469,
+          "prompt_tokens": 228,
+          "generation_tokens": 33,
+          "prompt_tps": 221.1775838942794,
+          "generation_tps": 49.34026400344243,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 19,
+          "input": "Traceback (most recent call last):\n  File \"/app/sync/warehouse.py\", line 141, in push_batch\n    resp = session.post(PARTNER_URL, json=batch, timeout=(5, 30))\n  File \"/usr/local/lib/python3.11/site-packages/requests/adapters.py\", line 507, in send\n    raise ConnectTimeout(e, request=request)\nrequests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='api.partner.example', port=443): Max retries exceeded with url: /v2/ingest (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at <UUID>>, 'Connection to api.partner.example timed out. (connect timeout=5)'))",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"The Python requests library timed out connecting to api.partner.example.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "The Python requests library timed out connecting to api.partner.example.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.4783169160000398,
+          "prompt_tokens": 229,
+          "generation_tokens": 33,
+          "prompt_tps": 291.3330178990694,
+          "generation_tps": 48.24444728122633,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 20,
+          "input": "START RequestId: <UUID> Version: $LATEST\n[INFO] 2026-02-20T08:15:02.114Z <UUID> publishing 42 order events\n[ERROR] 2026-02-20T08:15:12.140Z <UUID> EndpointConnectionError\nTraceback (most recent call last):\n  File \"/var/task/handler.py\", line 37, in handler\n    sns.publish(TopicArn=TOPIC_ARN, Message=json.dumps(evt))\nbotocore.exceptions.ConnectTimeoutError: Connect timeout on endpoint URL: \"https://sns.us-east-1.amazonaws.com/\"\nEND RequestId: <UUID>\nREPORT RequestId: <UUID> Duration: 10031.55 ms Billed Duration: 10032 ms Memory Size: 256 MB Max Memory Used: 88 MB",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"The handler could not reach SNS at the configured endpoint.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "The handler could not reach SNS at the configured endpoint.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Network timeout",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.5650702080019983,
+          "prompt_tokens": 281,
+          "generation_tokens": 33,
+          "prompt_tps": 314.30018295936964,
+          "generation_tps": 49.800345886261205,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 21,
+          "input": "botocore.exceptions.ClientError: An error occurred (AccessDenied) when calling the PutObject operation: Access Denied | bucket=invoices-archive sse=aws:kms kms_key_id=arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<UUID> | kms.DescribeKey -> NotFoundException: Key 'arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<UUID>' does not exist",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"botocore could not complete the PutObject request because the target S3 bucket has no KMS key configured.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "botocore could not complete the PutObject request because the target S3 bucket has no KMS key configured.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.4404613329970744,
+          "prompt_tokens": 162,
+          "generation_tokens": 44,
+          "prompt_tps": 286.19719123172894,
+          "generation_tps": 50.80228398599015,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 22,
+          "input": "deploy step update-trust-policy: An error occurred (MalformedPolicyDocument) when calling the UpdateAssumeRolePolicy operation: Syntax error at position (7,5) | follow-up: sts:AssumeRoleWithWebIdentity AccessDenied for role payments-irsa (trust policy still lacks the OIDC provider principal)",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The request to UpdateAssumeRolePolicy failed because the target IAM policy is malformed.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The request to UpdateAssumeRolePolicy failed because the target IAM policy is malformed.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.2811256249988219,
+          "prompt_tokens": 141,
+          "generation_tokens": 38,
+          "prompt_tps": 279.501073692964,
+          "generation_tps": 49.548007559031355,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 23,
+          "input": "nginx: [emerg] SSL_CTX_set_cipher_list(\"ECDHE-RSA-AES256-GCM-SHA384:!aNULL:RC4-SHA-LEGACY\") failed (SSL: error:0A0000B9:SSL routines::no cipher match)",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"nginx failed its SSL negotiation because the server does not support the negotiated cipher.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "nginx failed its SSL negotiation because the server does not support the negotiated cipher.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.5891504169994732,
+          "prompt_tokens": 138,
+          "generation_tokens": 36,
+          "prompt_tps": 191.85382407073774,
+          "generation_tps": 41.837211410642546,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 24,
+          "input": "apigw prod: GET /prod/v1/order -> 403 {\"message\":\"Missing Authentication Token\"} | stage prod deployed resources: /v1/orders, /v1/orders/{id}",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The apigw plugin rejected the request because it lacked a valid token/secret/authorization header.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The apigw plugin rejected the request because it lacked a valid token/secret/authorization header.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Configuration error",
+          "correct": false,
+          "confidence": 0.97,
+          "latency_sec": 1.341300208994653,
+          "prompt_tokens": 116,
+          "generation_tokens": 41,
+          "prompt_tps": 231.31701707812738,
+          "generation_tps": 49.311483362114956,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 25,
+          "input": "Warning  Failed  12s (x4 over 41s)  kubelet  Error: configmap \"checkout-flags\" not found",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not start because its configmap reference is missing.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The kubelet could not start because its configmap reference is missing.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.2467031670021242,
+          "prompt_tokens": 107,
+          "generation_tokens": 34,
+          "prompt_tps": 199.81139298425592,
+          "generation_tps": 48.385194579982404,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 26,
+          "input": "Warning  Failed  8s (x3 over 30s)  kubelet  Error: couldn't find key DATABASE_URL in Secret prod/orders-env",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not start because its missing DATABASE_URL from the deployment environment.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The kubelet could not start because its missing DATABASE_URL from the deployment environment.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.1801433750006254,
+          "prompt_tokens": 108,
+          "generation_tokens": 36,
+          "prompt_tps": 229.95892872000215,
+          "generation_tps": 51.28619728147669,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 27,
+          "input": "Error: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: exec: \"/app/entrypoint.sh\": permission denied: unknown",
+          "raw_output": "{\"category\": \"Container failure\", \"reason\": \"containerd could not create a task for the image's entrypoint because the host's security policy did not allow it.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Container failure",
+            "reason": "containerd could not create a task for the image's entrypoint because the host's security policy did not allow it.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "INVALID",
+          "true": "Configuration error",
+          "correct": false,
+          "confidence": 0.9,
+          "latency_sec": 1.2993323339978815,
+          "prompt_tokens": 119,
+          "generation_tokens": 44,
+          "prompt_tps": 286.47653270497835,
+          "generation_tps": 50.27547963433044,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 28,
+          "input": "{\n  \"eventVersion\": \"1.08\",\n  \"userIdentity\": {\"type\": \"AssumedRole\", \"arn\": \"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ci-deployer/gha-run\", \"accountId\": \"<ACCOUNT_ID>\"},\n  \"eventTime\": \"2026-02-14T10:22:31Z\",\n  \"eventSource\": \"lambda.amazonaws.com\",\n  \"eventName\": \"CreateFunction20150331\",\n  \"awsRegion\": \"us-east-1\",\n  \"sourceIPAddress\": \"<IP>\",\n  \"errorCode\": \"InvalidParameterValueException\",\n  \"errorMessage\": \"The role defined for the function cannot be assumed by Lambda.\",\n  \"requestParameters\": {\"functionName\": \"orders-export\", \"role\": \"arn:aws:iam::<ACCOUNT_ID>:role/orders-export-role\"}\n}",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"Lambda rejected the request because orders-export's role cannot be assumed by Lambda.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "Lambda rejected the request because orders-export's role cannot be assumed by Lambda.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.6723281250015134,
+          "prompt_tokens": 264,
+          "generation_tokens": 36,
+          "prompt_tps": 275.85617192691916,
+          "generation_tps": 50.997671412630915,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 29,
+          "input": "***************************\nAPPLICATION FAILED TO START\n***************************\n\nDescription:\n\nFailed to bind properties under 'spring.datasource.hikari.maximum-pool-size' to int:\n\n    Property: spring.datasource.hikari.maximum-pool-size\n    Value: \"twenty\"\n    Origin: System Environment Property \"SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE\"\n    Reason: failed to convert java.lang.String to int (caused by java.lang.NumberFormatException: For input string: \"twenty\")\n\nAction:\n\nUpdate your application's configuration",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The spring.datasource.hikari.maximum-pool-size property could not be bound to an int because it contains 'twenty'.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The spring.datasource.hikari.maximum-pool-size property could not be bound to an int because it contains 'twenty'.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.5058961249960703,
+          "prompt_tokens": 177,
+          "generation_tokens": 46,
+          "prompt_tps": 318.4508776097725,
+          "generation_tps": 48.88357055503799,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 30,
+          "input": "Name:         orders-api-<POD_ID>\nNamespace:    prod\nStatus:       Pending\nContainers:\n  api:\n    State:       Waiting\n      Reason:    ContainerCreating\nEvents:\n  Normal   Scheduled    3m                default-scheduler  Successfully assigned prod/orders-api-<POD_ID> to ip-<IP>.ec2.internal\n  Warning  FailedMount  52s (x9 over 3m)  kubelet            MountVolume.SetUp failed for volume \"tls-certs\" : secret \"orders-tls\" not found\n  Warning  FailedMount  40s               kubelet            Unable to attach or mount volumes: unmounted volumes=[tls-certs], unattached volumes=[tls-certs kube-api-access-<RESOURCE_ID>]: timed out waiting for the condition",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not mount the orders-api TLS volume because the secret is missing.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The kubelet could not mount the orders-api TLS volume because the secret is missing.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Configuration error",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.7457708750007441,
+          "prompt_tokens": 245,
+          "generation_tokens": 37,
+          "prompt_tps": 261.8129165082365,
+          "generation_tps": 46.190085223857565,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 31,
+          "input": "botocore.exceptions.ClientError: An error occurred (ExpiredToken) when calling the GetObject operation: The provided token has expired. (credential source: assumed-role session, issued 2026-03-01T06:00:00Z, duration 3600s)",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The request's AWS credentials do not have an IAM/resource policy grant for botocore:GetObject, so Botocore had to reject it.\", \"confidence\": 0.98}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The request's AWS credentials do not have an IAM/resource policy grant for botocore:GetObject, so Botocore had to reject it.",
+            "confidence": 0.98
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.98,
+          "latency_sec": 1.7235979159959243,
+          "prompt_tokens": 141,
+          "generation_tokens": 50,
+          "prompt_tps": 215.95166817849335,
+          "generation_tps": 47.0754106887586,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 32,
+          "input": "auth-gw: 401 Unauthorized: jwt verification failed: kid \"2026-03-rot\" not found in JWKS https://auth.example.com/.well-known/jwks.json (cached kids: [\"2025-12-rot\",\"2025-09-rot\"])",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The auth-gw issuer provided JWTs that do not match any in auth.example.com's JWKS.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The auth-gw issuer provided JWTs that do not match any in auth.example.com's JWKS.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.5358848339965334,
+          "prompt_tokens": 143,
+          "generation_tokens": 42,
+          "prompt_tps": 231.08921599266992,
+          "generation_tps": 46.21713656096727,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 33,
+          "input": "POST https://oauth2.googleapis.com/token -> 400 {\"error\": \"invalid_grant\", \"error_description\": \"Token has been expired or revoked.\"} (grant_type=refresh_token, client=reporting-sync)",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The requesting client or user supplied an invalid OAuth 2.0 grant value (invalid_grant), so Google rejected it.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The requesting client or user supplied an invalid OAuth 2.0 grant value (invalid_grant), so Google rejected it.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Authentication failure",
+          "correct": false,
+          "confidence": 0.9,
+          "latency_sec": 1.5051396669950918,
+          "prompt_tokens": 122,
+          "generation_tokens": 45,
+          "prompt_tps": 230.37779898841734,
+          "generation_tps": 46.53067301985938,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 34,
+          "input": "An error occurred (InvalidAccessKeyId) when calling the ListObjectsV2 operation: The AWS Access Key Id you provided does not exist in our records.",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The caller's IAM access policy does not grant access to the resource, so Amazon EC2 rejected the request.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The caller's IAM access policy does not grant access to the resource, so Amazon EC2 rejected the request.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.4488333340050303,
+          "prompt_tokens": 106,
+          "generation_tokens": 43,
+          "prompt_tps": 195.75547647768033,
+          "generation_tps": 47.82823438639747,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 35,
+          "input": "2026-02-27 06:41:12.009 UTC [2214] etl_writer@warehouse FATAL:  server rejected SCRAM-SHA-256 client-final-message for role \"etl_writer\": ClientProof does not match StoredKey",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"etl_writer's client-final-message was rejected by the server because the client and server SCRAM-SHA-256 keys do not match.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "etl_writer's client-final-message was rejected by the server because the client and server SCRAM-SHA-256 keys do not match.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.7091062090039486,
+          "prompt_tokens": 141,
+          "generation_tokens": 51,
+          "prompt_tps": 229.90860984456447,
+          "generation_tps": 46.915961601514184,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 36,
+          "input": "krb5kdc[<PID>](info): TGS_REQ (2 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17)}) <IP>: PROCESS_TGS: authtime 0, svc-hdfs@CORP.EXAMPLE for HTTP/namenode.corp.example@CORP.EXAMPLE, Ticket expired",
+          "raw_output": "{\"category\": \"Network timeout\", \"reason\": \"krb5kdc rejected the TGS_REQ because the client's ticket had expired.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Network timeout",
+            "reason": "krb5kdc rejected the TGS_REQ because the client's ticket had expired.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Network timeout",
+          "true": "Authentication failure",
+          "correct": false,
+          "confidence": 0.9,
+          "latency_sec": 1.5118808330007596,
+          "prompt_tokens": 168,
+          "generation_tokens": 38,
+          "prompt_tps": 242.83961906606973,
+          "generation_tps": 46.87106356276177,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 37,
+          "input": "javax.security.auth.login.LoginException: Checksum failed (Mechanism level: GSSHeader did not find the right tag) while logging in principal svc-etl@CORP.EXAMPLE from keytab /etc/security/keytabs/etl.keytab",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The Kerberos GSSAPI mechanism used by Kerberos failed at the Kerberos header check level.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The Kerberos GSSAPI mechanism used by Kerberos failed at the Kerberos header check level.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.3739615410013357,
+          "prompt_tokens": 125,
+          "generation_tokens": 41,
+          "prompt_tps": 256.41152715982474,
+          "generation_tps": 46.692456322347255,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 38,
+          "input": "{\n  \"eventVersion\": \"1.08\",\n  \"userIdentity\": {\"type\": \"Unknown\", \"accessKeyId\": \"<ACCESS_KEY>\"},\n  \"eventTime\": \"2026-02-09T23:57:14Z\",\n  \"eventSource\": \"sts.amazonaws.com\",\n  \"eventName\": \"GetCallerIdentity\",\n  \"awsRegion\": \"us-east-1\",\n  \"sourceIPAddress\": \"<IP>\",\n  \"userAgent\": \"aws-cli/2.15.30 Python/3.11.8\",\n  \"errorCode\": \"InvalidClientTokenId\",\n  \"errorMessage\": \"The security token included in the request is invalid.\",\n  \"requestParameters\": null\n}",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The caller's security token is invalid, so STS rejected the request.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The caller's security token is invalid, so STS rejected the request.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.874084707997099,
+          "prompt_tokens": 230,
+          "generation_tokens": 36,
+          "prompt_tps": 206.24857719892196,
+          "generation_tps": 47.96222974402745,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 39,
+          "input": "org.springframework.security.oauth2.server.resource.InvalidBearerTokenException: An error occurred while attempting to decode the Jwt: Jwt expired at 2026-03-04T08:00:00Z\n\tat org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider.getJwt(JwtAuthenticationProvider.java:103)\n\tat org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)\n\tat org.springframework.security.web.authentication.AuthenticationFilter.doFilterInternal(AuthenticationFilter.java:124)\nCaused by: org.springframework.security.oauth2.jwt.JwtValidationException: An error occurred while attempting to decode the Jwt: Jwt expired at 2026-03-04T08:00:00Z\n\tat org.springframework.security.oauth2.jwt.NimbusJwtDecoder.validateJwt(NimbusJwtDecoder.java:189)",
+          "raw_output": "{\"category\": \"Authentication failure\", \"reason\": \"The token supplied to the OAuth2 resource server was invalid or expired (Jwt expired), so the token could not be decoded.\", \"confidence\": 0.96}",
+          "parsed": {
+            "category": "Authentication failure",
+            "reason": "The token supplied to the OAuth2 resource server was invalid or expired (Jwt expired), so the token could not be decoded.",
+            "confidence": 0.96
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Authentication failure",
+          "true": "Authentication failure",
+          "correct": true,
+          "confidence": 0.96,
+          "latency_sec": 1.8920469169970602,
+          "prompt_tokens": 257,
+          "generation_tokens": 46,
+          "prompt_tps": 277.2548781357106,
+          "generation_tps": 48.08293469981581,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 40,
+          "input": "Name:         reports-cron-<POD_ID>\nNamespace:    analytics\nStatus:       Pending\nContainers:\n  job:\n    Image:       <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/reports:2026.02.3\n    State:       Waiting\n      Reason:    ImagePullBackOff\nEvents:\n  Normal   Pulling  2m (x4 over 4m)  kubelet  Pulling image \"<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/reports:2026.02.3\"\n  Warning  Failed   2m (x4 over 4m)  kubelet  Failed to pull image: rpc error: code = Unknown desc = failed to authorize: failed to fetch oauth token: unexpected status: 403 Forbidden: Your authorization token has expired. Reauthenticate and try again.\n  Normal   BackOff  30s (x9 over 4m) kubelet  Back-off pulling image",
+          "raw_output": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not authorize its pull request for reports because the associated pod's authorization token had expired.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Configuration error",
+            "reason": "The kubelet could not authorize its pull request for reports because the associated pod's authorization token had expired.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Configuration error",
+          "true": "Authentication failure",
+          "correct": false,
+          "confidence": 0.92,
+          "latency_sec": 2.014360041001055,
+          "prompt_tokens": 290,
+          "generation_tokens": 42,
+          "prompt_tps": 256.6234948782114,
+          "generation_tps": 47.97205055130779,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 41,
+          "input": "[2026-02-18 13:07:44,903: ERROR/MainProcess] Process 'ForkPoolWorker-7' pid:<PID> exited with 'signal 9 (SIGKILL)' | preceding: OSError: [Errno 12] Cannot allocate memory (fork of child process failed) | task images.resize[<UUID>] aborted mid-request; client received 502",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The ForkPoolWorker-7 process for process 'MainProcess' could not be forked because memory allocation failed.\", \"confidence\": 0.92}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The ForkPoolWorker-7 process for process 'MainProcess' could not be forked because memory allocation failed.",
+            "confidence": 0.92
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.92,
+          "latency_sec": 1.7051155420049326,
+          "prompt_tokens": 168,
+          "generation_tokens": 44,
+          "prompt_tps": 236.63611885958423,
+          "generation_tps": 44.62693973318442,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 42,
+          "input": "ReplyError: OOM command not allowed when used memory > 'maxmemory'. command=SETEX args=[session:<UUID>, 3600, ...] | POST /login -> 500 (session could not be stored)",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"Redis used more than its configured maxmemory and server aborted the SETEX command.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "Redis used more than its configured maxmemory and server aborted the SETEX command.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.4523541250018752,
+          "prompt_tokens": 125,
+          "generation_tokens": 37,
+          "prompt_tps": 193.39829744145135,
+          "generation_tps": 46.427342757666516,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 43,
+          "input": "Liveness probe failed: Get \"http://<IP>:8080/actuator/health\": context deadline exceeded | container stderr: Exception in thread \"http-nio-8080-exec-14\" java.lang.OutOfMemoryError: GC overhead limit exceeded",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"A liveness probe failed because the container's JVM was spending almost all its time in GC.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "A liveness probe failed because the container's JVM was spending almost all its time in GC.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.453212500004156,
+          "prompt_tokens": 132,
+          "generation_tokens": 39,
+          "prompt_tps": 204.9312354790804,
+          "generation_tps": 48.71449930883877,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 44,
+          "input": "ALB 502 for GET /api/reports/export | container log: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n 1: 0xb8a1f0 node::Abort() [node]\n 2: 0xa98bdd node::FatalError(char const*, char const*) [node]",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"node out of heap because of a large JavaScript heap memory leak.\", \"confidence\": 0.94}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "node out of heap because of a large JavaScript heap memory leak.",
+            "confidence": 0.94
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.94,
+          "latency_sec": 1.3468654160024016,
+          "prompt_tokens": 148,
+          "generation_tokens": 34,
+          "prompt_tps": 229.70255846738328,
+          "generation_tps": 49.05426854516861,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Boundary Trap"
+          }
+        },
+        {
+          "idx": 45,
+          "input": "oom_reaper: reaped process <PID> (python3), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"A process just freed all its memory and reclaimed its PID, almost certainly from an OOM_reaper.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "A process just freed all its memory and reclaimed its PID, almost certainly from an OOM_reaper.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.3025544580013957,
+          "prompt_tokens": 111,
+          "generation_tokens": 41,
+          "prompt_tps": 244.03392510288683,
+          "generation_tps": 48.85971891111534,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 46,
+          "input": "systemd[1]: ingest-worker.service: A process of this unit has been killed by the OOM killer.\nsystemd[1]: ingest-worker.service: Failed with result 'oom-kill'.",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated ingest-worker.service because the host ran out of free memory and swap.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The kernel OOM killer terminated ingest-worker.service because the host ran out of free memory and swap.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.4018040419978206,
+          "prompt_tokens": 115,
+          "generation_tokens": 40,
+          "prompt_tps": 218.79191006487852,
+          "generation_tps": 46.12158984929124,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 47,
+          "input": "cat /sys/fs/cgroup/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod<UUID>.slice/cri-containerd-<UUID>.scope/memory.events -> low 0 high 18342 max 912 oom 7 oom_kill 7",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The pod's cgroup memory controller is low, close to its limit.\", \"confidence\": 0.8}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The pod's cgroup memory controller is low, close to its limit.",
+            "confidence": 0.8
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.8,
+          "latency_sec": 1.4065305830008583,
+          "prompt_tokens": 143,
+          "generation_tokens": 35,
+          "prompt_tps": 229.26614392616727,
+          "generation_tps": 45.211482359837845,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Implicit Clue"
+          }
+        },
+        {
+          "idx": 48,
+          "input": "Name:             search-indexer-<POD_ID>\nNamespace:        platform\nContainers:\n  indexer:\n    Limits:\n      memory:  2Gi\n    State:          Running\n      Started:      Mon, 02 Mar 2026 09:14:51 +0000\n    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137\n      Started:      Mon, 02 Mar 2026 09:02:10 +0000\n      Finished:     Mon, 02 Mar 2026 09:14:49 +0000\n    Restart Count:  6\nEvents:\n  Warning  Unhealthy  14m (x3 over 15m)  kubelet  Readiness probe failed: Get \"http://<IP>:9200/_ready\": dial tcp <IP>:9200: connect: connection refused\n  Normal   Pulled     13m (x7 over 2h)   kubelet  Container image already present on machine",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The indexer's pod hit its OOM killer because its container memory limit was exhausted.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The indexer's pod hit its OOM killer because its container memory limit was exhausted.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 2.161872417003906,
+          "prompt_tokens": 326,
+          "generation_tokens": 37,
+          "prompt_tps": 229.41101385108183,
+          "generation_tps": 50.527738880764964,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 49,
+          "input": "2026-02-25 16:42:07.311 ERROR 1 --- [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer : Error handler threw an exception\norg.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'public void com.example.orders.OrderEventsListener.onBatch(java.util.List)' threw exception\n\tat org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.decorateException(KafkaMessageListenerContainer.java:2925)\nCaused by: java.util.concurrent.CompletionException: java.lang.OutOfMemoryError: Java heap space\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:332)\nCaused by: java.lang.OutOfMemoryError: Java heap space\n\tat java.base/java.util.Arrays.copyOf(Arrays.java:3541)\n\tat com.fasterxml.jackson.core.util.ByteArrayBuilder.toByteArray(ByteArrayBuilder.java:166)",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"The Spring Kafka listener consumed all its allocated memory and Java ran out of heap.\", \"confidence\": 0.97}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "The Spring Kafka listener consumed all its allocated memory and Java ran out of heap.",
+            "confidence": 0.97
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.97,
+          "latency_sec": 1.6508144999970682,
+          "prompt_tokens": 275,
+          "generation_tokens": 37,
+          "prompt_tps": 303.30821022243725,
+          "generation_tps": 50.39948690174835,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        },
+        {
+          "idx": 50,
+          "input": "Traceback (most recent call last):\n  File \"/app/features/build.py\", line 212, in build_matrix\n    X = np.zeros((n_users, n_items), dtype=np.float64)\nnumpy.core._exceptions._ArrayMemoryError: Unable to allocate 18.6 GiB for an array with shape (2500000, 1000) and data type float64\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/features/build.py\", line 219, in build_matrix\n    notify_failure(job_id)\n  File \"/app/features/notify.py\", line 31, in notify_failure\n    requests.post(WEBHOOK, json=payload, timeout=3)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='hooks.example.com', port=443): Read timed out. (read timeout=3)",
+          "raw_output": "{\"category\": \"Memory exhaustion\", \"reason\": \"build_matrix tried to allocate a 2500000 x 1000 array in numpy.\", \"confidence\": 0.9}",
+          "parsed": {
+            "category": "Memory exhaustion",
+            "reason": "build_matrix tried to allocate a 2500000 x 1000 array in numpy.",
+            "confidence": 0.9
+          },
+          "strict_json": true,
+          "lenient_json": true,
+          "schema_ok": true,
+          "pred": "Memory exhaustion",
+          "true": "Memory exhaustion",
+          "correct": true,
+          "confidence": 0.9,
+          "latency_sec": 1.8051499170032912,
+          "prompt_tokens": 271,
+          "generation_tokens": 44,
+          "prompt_tps": 299.63230086018797,
+          "generation_tps": 49.355983884670806,
+          "finish_reason": "stop",
+          "meta": {
+            "trap_type": "Multi-line Cloud Log"
+          }
+        }
+      ]
+    }
+  }
+}

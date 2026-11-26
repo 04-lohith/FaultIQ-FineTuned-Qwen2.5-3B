@@ -1,0 +1,137 @@
+{
+  "a_base_parity": {
+    "checked": 124,
+    "identical": 124,
+    "mismatches": []
+  },
+  "a2_finetuned_parity": {
+    "checked": 124,
+    "identical": 124,
+    "mismatches": []
+  },
+  "a3_base_after_switch": {
+    "checked": 5,
+    "identical": 5,
+    "mismatches": []
+  },
+  "load_count": 1,
+  "b_gold7": {
+    "truth": "Database connection failure",
+    "unguarded": {
+      "category": "Database connection failure",
+      "reason": null,
+      "confidence": null,
+      "mode": "finetuned",
+      "needs_review": true,
+      "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGCLOCKLOGCLOCKLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOG",
+      "quality": {
+        "strict_json": false,
+        "schema_valid": false,
+        "taxonomy_valid": true,
+        "confidence_valid": false,
+        "truncated": true,
+        "salvaged": true,
+        "latency_ms": 5785.2,
+        "tokens_per_sec": 48.1,
+        "prompt_tokens": 157,
+        "generation_tokens": 256
+      }
+    },
+    "guarded": {
+      "category": "Database connection failure",
+      "reason": "payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGHOURLOGMINUTELOGSECOND exited or failed to start.",
+      "confidence": 0.91,
+      "mode": "finetuned",
+      "needs_review": false,
+      "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGHOURLOGMINUTELOGSECOND exited or failed to start.\", \"confidence\": 0.91}",
+      "quality": {
+        "strict_json": true,
+        "schema_valid": true,
+        "taxonomy_valid": true,
+        "confidence_valid": true,
+        "truncated": false,
+        "salvaged": false,
+        "latency_ms": 1783.8,
+        "tokens_per_sec": 49.6,
+        "prompt_tokens": 157,
+        "generation_tokens": 58
+      }
+    },
+    "pass": true
+  },
+  "c_guarded_benchmark": {
+    "test": {
+      "n": 74,
+      "accuracy": 1.0,
+      "accuracy_unguarded_eval": 1.0,
+      "schema_valid": 1.0,
+      "needs_review": 0,
+      "truncated": 0,
+      "max_generation_tokens": 49,
+      "avg_latency_ms": 1399.4945945945954,
+      "avg_tokens_per_sec": 48.627027027027026,
+      "outputs_changed_vs_unguarded": [
+        5,
+        9,
+        26,
+        46,
+        54,
+        70,
+        73
+      ],
+      "wrong": []
+    },
+    "gold_benchmark": {
+      "n": 50,
+      "accuracy": 0.92,
+      "accuracy_unguarded_eval": 0.9,
+      "schema_valid": 1.0,
+      "needs_review": 0,
+      "truncated": 0,
+      "max_generation_tokens": 58,
+      "avg_latency_ms": 1556.4760000000003,
+      "avg_tokens_per_sec": 47.547999999999995,
+      "outputs_changed_vs_unguarded": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        15,
+        17,
+        27,
+        28,
+        32,
+        42,
+        45
+      ],
+      "wrong": [
+        {
+          "idx": 6,
+          "true": "Database connection failure",
+          "pred": "Network timeout",
+          "needs_review": false
+        },
+        {
+          "idx": 24,
+          "true": "Configuration error",
+          "pred": "Authentication failure",
+          "needs_review": false
+        },
+        {
+          "idx": 36,
+          "true": "Authentication failure",
+          "pred": "Network timeout",
+          "needs_review": false
+        },
+        {
+          "idx": 40,
+          "true": "Authentication failure",
+          "pred": "Configuration error",
+          "needs_review": false
+        }
+      ]
+    }
+  },
+  "pass": true
+}

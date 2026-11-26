@@ -1,0 +1,450 @@
+[run_sweep] .env         found, loaded WANDB_API_KEY (values not printed)
+[run_sweep] W&B          project=faultiq mode=online (authenticated via WANDB_API_KEY (environment or .env))
+[run_sweep] early stop   patience=3, min_delta=0.0001
+[run_sweep] execution    sequential, one train_lora.py process per run (peak memory = one run, ~10.7 GB max)
+
+[run_sweep] #  run_name           rank       lr  iters    est.  action
+[run_sweep] 1  run1_r16_lr1e4       16    1e-04    688    60m  RUN
+[run_sweep] 2  run2_r8_lr2e4         8    2e-04    688    60m  RUN
+[run_sweep] 3  run3_r32_lr5e5       32    5e-05   1032    89m  RUN
+[run_sweep] estimated total: 3.5 h  (early stopping can shorten runs)
+
+[run_sweep] === [1/3] run1_r16_lr1e4 ===
+[run_sweep] "./.venv/bin/python" "./scripts/train_lora.py" --config configs/run1_r16_lr1e4.yaml --project faultiq --patience 3 --min-delta 0.0001
+[train_lora] run_name     run1_r16_lr1e4
+[train_lora] config       configs/run1_r16_lr1e4.yaml  ->  experiments/run1_r16_lr1e4/config_used.yaml
+[train_lora] adapters     adapters/run1_r16_lr1e4/
+[train_lora] W&B          project=faultiq mode=online (authenticated via WANDB_API_KEY (environment or .env))
+[train_lora] early stop   patience=3 evals, min_delta=0.0001
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: lohith_04 (lohith_04-iiitdm-kancheepuram) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run jkxp32bd
+wandb: Tracking run with wandb version 0.31.2
+wandb: Run data is saved locally in ./experiments/run1_r16_lr1e4/wandb/run-20261126_154812-jkxp32bd
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run run1_r16_lr1e4
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/jkxp32bd
+[train_lora] launching: ./.venv/bin/python -u ./scripts/mlx_lora_shim.py --config ./configs/run1_r16_lr1e4.yaml --adapter-path adapters/run1_r16_lr1e4
+Loading configuration file ./configs/run1_r16_lr1e4.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4499.79it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-3B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m./mlx_data[0m                                                                                        [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-04[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m4 · 688[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m768[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.106% (3.277M/3085.939M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m3.194[0m    [38;5;244m22.97s[0m
+[train_lora] val @ 1: 3.1942 (best; best 3.1942 @ 1)
+  [38;5;244m  25[0m    [1;32m1.334 ▼[0m    [1m   48[0m    [38;5;244m  4.3k[0m
+  [38;5;244m  50[0m    [1;35mval[0m [1m0.693[0m    [38;5;244m25.91s[0m
+[train_lora] val @ 50: 0.6929 (best; best 0.6929 @ 50)
+  [38;5;244m  50[0m    [1;32m0.695 ▼[0m    [1m   46[0m    [38;5;244m  8.6k[0m
+  [1;32msave[0m  [38;5;244m0000050_adapters.safetensors[0m
+  [38;5;244m  75[0m    [1;32m0.529 ▼[0m    [1m   44[0m    [38;5;244m 13.0k[0m
+  [38;5;244m 100[0m    [1;35mval[0m [1m0.536[0m    [38;5;244m28.93s[0m
+[train_lora] val @ 100: 0.5361 (best; best 0.5361 @ 100)
+  [38;5;244m 100[0m    [1;32m0.496 ▼[0m    [1m   41[0m    [38;5;244m 17.4k[0m
+  [1;32msave[0m  [38;5;244m0000100_adapters.safetensors[0m
+  [38;5;244m 125[0m    [1;32m0.385 ▼[0m    [1m   38[0m    [38;5;244m 21.7k[0m
+  [38;5;244m 150[0m    [1;35mval[0m [1m0.387[0m    [38;5;244m36.47s[0m
+[train_lora] val @ 150: 0.3871 (best; best 0.3871 @ 150)
+  [38;5;244m 150[0m    [1;33m0.386 ▲[0m    [1m   38[0m    [38;5;244m 26.1k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 175[0m    [1;32m0.334 ▼[0m    [1m   35[0m    [38;5;244m 30.4k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.234[0m    [38;5;244m34.34s[0m
+[train_lora] val @ 200: 0.2342 (best; best 0.2342 @ 200)
+  [38;5;244m 200[0m    [1;32m0.256 ▼[0m    [1m   30[0m    [38;5;244m 34.8k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+  [38;5;244m 225[0m    [1;33m0.261 ▲[0m    [1m   33[0m    [38;5;244m 39.1k[0m
+  [38;5;244m 250[0m    [1;35mval[0m [1m0.228[0m    [38;5;244m36.85s[0m
+[train_lora] val @ 250: 0.2277 (best; best 0.2277 @ 250)
+  [38;5;244m 250[0m    [1;32m0.235 ▼[0m    [1m   29[0m    [38;5;244m 43.4k[0m
+  [1;32msave[0m  [38;5;244m0000250_adapters.safetensors[0m
+  [38;5;244m 275[0m    [1;32m0.200 ▼[0m    [1m   18[0m    [38;5;244m 47.8k[0m
+  [38;5;244m 300[0m    [1;35mval[0m [1m0.228[0m    [38;5;244m41.57s[0m
+[train_lora] val @ 300: 0.2284 (no improvement 1/3; best 0.2277 @ 250)
+  [38;5;244m 300[0m    [1;32m0.167 ▼[0m    [1m   30[0m    [38;5;244m 52.1k[0m
+  [1;32msave[0m  [38;5;244m0000300_adapters.safetensors[0m
+  [38;5;244m 325[0m    [1;33m0.178 ▲[0m    [1m   27[0m    [38;5;244m 56.5k[0m
+  [38;5;244m 350[0m    [1;35mval[0m [1m0.181[0m    [38;5;244m32.33s[0m
+[train_lora] val @ 350: 0.1814 (best; best 0.1814 @ 350)
+  [38;5;244m 350[0m    [1;32m0.113 ▼[0m    [1m   29[0m    [38;5;244m 60.8k[0m
+  [1;32msave[0m  [38;5;244m0000350_adapters.safetensors[0m
+  [38;5;244m 375[0m    [1;32m0.104 ▼[0m    [1m   37[0m    [38;5;244m 65.1k[0m
+  [38;5;244m 400[0m    [1;35mval[0m [1m0.200[0m    [38;5;244m31.97s[0m
+[train_lora] val @ 400: 0.2003 (no improvement 1/3; best 0.1814 @ 350)
+  [38;5;244m 400[0m    [1;32m0.090 ▼[0m    [1m   34[0m    [38;5;244m 69.5k[0m
+  [1;32msave[0m  [38;5;244m0000400_adapters.safetensors[0m
+  [38;5;244m 425[0m    [1;33m0.090 ▲[0m    [1m   30[0m    [38;5;244m 73.8k[0m
+  [38;5;244m 450[0m    [1;35mval[0m [1m0.206[0m    [38;5;244m32.15s[0m
+[train_lora] val @ 450: 0.2064 (no improvement 2/3; best 0.1814 @ 350)
+  [38;5;244m 450[0m    [1;32m0.077 ▼[0m    [1m   37[0m    [38;5;244m 78.1k[0m
+  [1;32msave[0m  [38;5;244m0000450_adapters.safetensors[0m
+  [38;5;244m 475[0m    [1;32m0.075 ▼[0m    [1m   31[0m    [38;5;244m 82.5k[0m
+  [38;5;244m 500[0m    [1;35mval[0m [1m0.167[0m    [38;5;244m32.23s[0m
+[train_lora] val @ 500: 0.1673 (best; best 0.1673 @ 500)
+  [38;5;244m 500[0m    [1;32m0.071 ▼[0m    [1m   33[0m    [38;5;244m 86.8k[0m
+  [1;32msave[0m  [38;5;244m0000500_adapters.safetensors[0m
+  [38;5;244m 525[0m    [1;33m0.075 ▲[0m    [1m   37[0m    [38;5;244m 91.2k[0m
+  [38;5;244m 550[0m    [1;35mval[0m [1m0.163[0m    [38;5;244m32.35s[0m
+[train_lora] val @ 550: 0.1628 (best; best 0.1628 @ 550)
+  [38;5;244m 550[0m    [1;32m0.062 ▼[0m    [1m   34[0m    [38;5;244m 95.5k[0m
+  [1;32msave[0m  [38;5;244m0000550_adapters.safetensors[0m
+  [38;5;244m 575[0m    [1;33m0.071 ▲[0m    [1m   35[0m    [38;5;244m 99.9k[0m
+  [38;5;244m 600[0m    [1;35mval[0m [1m0.171[0m    [38;5;244m32.47s[0m
+[train_lora] val @ 600: 0.1715 (no improvement 1/3; best 0.1628 @ 550)
+  [38;5;244m 600[0m    [1;32m0.067 ▼[0m    [1m   37[0m    [38;5;244m104.2k[0m
+  [1;32msave[0m  [38;5;244m0000600_adapters.safetensors[0m
+  [38;5;244m 625[0m    [1;32m0.062 ▼[0m    [1m   32[0m    [38;5;244m108.5k[0m
+  [38;5;244m 650[0m    [1;35mval[0m [1m0.174[0m    [38;5;244m32.22s[0m
+[train_lora] val @ 650: 0.1737 (no improvement 2/3; best 0.1628 @ 550)
+  [38;5;244m 650[0m    [1;33m0.067 ▲[0m    [1m   37[0m    [38;5;244m112.9k[0m
+  [1;32msave[0m  [38;5;244m0000650_adapters.safetensors[0m
+  [38;5;244m 675[0m    [1;32m0.061 ▼[0m    [1m   35[0m    [38;5;244m117.2k[0m
+  [38;5;244m 688[0m    [1;35mval[0m [1m0.167[0m    [38;5;244m33.23s[0m
+[train_lora] val @ 688: 0.1670 (no improvement 3/3; best 0.1628 @ 550)
+[train_lora] early stopping: val loss did not improve for 3 consecutive evals (best 0.1628 @ iter 550)
+wandb: updating run metadata
+wandb: updating run metadata; uploading history steps 27-28, summary, console lines 86-88
+wandb: uploading output.log; uploading wandb-summary.json
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: uploading data
+wandb: 
+wandb: Run history:
+wandb:        eval/best_loss █▂▂▂▁▁▁▁▁▁▁▁▁▁▁
+wandb:     eval/duration_sec ▁▂▃▆▅▆█▅▄▄▄▅▅▄▅
+wandb:             eval/loss █▂▂▂▁▁▁▁▁▁▁▁▁▁▁
+wandb:    perf/iters_per_sec █▇▇▆▅▅▅▄▄▃▁▄▃▄▅▅▄▅▄▄▅▅▅▅▄▅▅
+wandb:   perf/tokens_per_sec █▇▇▆▆▆▅▄▄▃▁▄▃▄▅▅▄▅▄▄▅▅▅▅▄▅▅
+wandb:   perf/trained_tokens ▁▁▂▂▂▂▃▃▃▃▄▄▄▅▅▅▅▆▆▆▆▇▇▇▇██
+wandb: system/peak_memory_gb ▁▃▃▃▃▃▃▃▃▃▃▇▇████████████████
+wandb:   train/learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            train/loss █▄▄▃▃▃▃▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:           best_iter 550
+wandb:       best_val_loss 0.16277
+wandb:      eval/best_loss 0.16277
+wandb:   eval/duration_sec 33.22582
+wandb:           eval/loss 0.16699
+wandb:      peak_memory_gb 11.359
+wandb:  perf/iters_per_sec 0.20407
+wandb: perf/tokens_per_sec 35.29669
+wandb: perf/trained_tokens 117184
+wandb:              status early_stopped
+wandb:                  +5 ...
+wandb: 
+wandb: 🚀 View run run1_r16_lr1e4 at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/jkxp32bd
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./experiments/run1_r16_lr1e4/wandb/run-20261126_154812-jkxp32bd/logs
+
+[train_lora] status       early_stopped (val loss did not improve for 3 consecutive evals (best 0.1628 @ iter 550)), rc=-15
+[train_lora] best val     0.1628 @ iter 550 -> experiments/run1_r16_lr1e4/best_adapter/ (from adapters/run1_r16_lr1e4/0000550_adapters.safetensors)
+[train_lora] peak memory  11.359 GB, wall clock 67.6 min
+[train_lora] metrics      experiments/run1_r16_lr1e4/metrics.json
+
+[run_sweep] === [2/3] run2_r8_lr2e4 ===
+[run_sweep] "./.venv/bin/python" "./scripts/train_lora.py" --config configs/run2_r8_lr2e4.yaml --project faultiq --patience 3 --min-delta 0.0001
+[train_lora] run_name     run2_r8_lr2e4
+[train_lora] config       configs/run2_r8_lr2e4.yaml  ->  experiments/run2_r8_lr2e4/config_used.yaml
+[train_lora] adapters     adapters/run2_r8_lr2e4/
+[train_lora] W&B          project=faultiq mode=online (authenticated via WANDB_API_KEY (environment or .env))
+[train_lora] early stop   patience=3 evals, min_delta=0.0001
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: lohith_04 (lohith_04-iiitdm-kancheepuram) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run mic9jet7
+wandb: Tracking run with wandb version 0.31.2
+wandb: Run data is saved locally in ./experiments/run2_r8_lr2e4/wandb/run-20261126_165605-mic9jet7
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run run2_r8_lr2e4
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/mic9jet7
+[train_lora] launching: ./.venv/bin/python -u ./scripts/mlx_lora_shim.py --config ./configs/run2_r8_lr2e4.yaml --adapter-path adapters/run2_r8_lr2e4
+Loading configuration file ./configs/run2_r8_lr2e4.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 6334.74it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-3B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 8[0m                                                                         [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m./mlx_data[0m                                                                                        [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 2.0e-04[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m4 · 688[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m768[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.053% (1.638M/3085.939M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m3.194[0m    [38;5;244m31.75s[0m
+[train_lora] val @ 1: 3.1942 (best; best 3.1942 @ 1)
+  [38;5;244m  25[0m    [1;32m1.266 ▼[0m    [1m   32[0m    [38;5;244m  4.3k[0m
+  [38;5;244m  50[0m    [1;35mval[0m [1m0.691[0m    [38;5;244m33.46s[0m
+[train_lora] val @ 50: 0.6911 (best; best 0.6911 @ 50)
+  [38;5;244m  50[0m    [1;32m0.662 ▼[0m    [1m   32[0m    [38;5;244m  8.6k[0m
+  [1;32msave[0m  [38;5;244m0000050_adapters.safetensors[0m
+  [38;5;244m  75[0m    [1;32m0.505 ▼[0m    [1m   36[0m    [38;5;244m 13.0k[0m
+  [38;5;244m 100[0m    [1;35mval[0m [1m0.518[0m    [38;5;244m32.58s[0m
+[train_lora] val @ 100: 0.5175 (best; best 0.5175 @ 100)
+  [38;5;244m 100[0m    [1;32m0.476 ▼[0m    [1m   36[0m    [38;5;244m 17.4k[0m
+  [1;32msave[0m  [38;5;244m0000100_adapters.safetensors[0m
+  [38;5;244m 125[0m    [1;32m0.368 ▼[0m    [1m   35[0m    [38;5;244m 21.7k[0m
+  [38;5;244m 150[0m    [1;35mval[0m [1m0.372[0m    [38;5;244m34.96s[0m
+[train_lora] val @ 150: 0.3716 (best; best 0.3716 @ 150)
+  [38;5;244m 150[0m    [1;32m0.360 ▼[0m    [1m   35[0m    [38;5;244m 26.1k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 175[0m    [1;32m0.310 ▼[0m    [1m   33[0m    [38;5;244m 30.4k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.198[0m    [38;5;244m30.28s[0m
+[train_lora] val @ 200: 0.1975 (best; best 0.1975 @ 200)
+  [38;5;244m 200[0m    [1;32m0.235 ▼[0m    [1m   34[0m    [38;5;244m 34.8k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+  [38;5;244m 225[0m    [1;32m0.234 ▼[0m    [1m   39[0m    [38;5;244m 39.1k[0m
+  [38;5;244m 250[0m    [1;35mval[0m [1m0.214[0m    [38;5;244m29.62s[0m
+[train_lora] val @ 250: 0.2136 (no improvement 1/3; best 0.1975 @ 200)
+  [38;5;244m 250[0m    [1;32m0.211 ▼[0m    [1m   40[0m    [38;5;244m 43.4k[0m
+  [1;32msave[0m  [38;5;244m0000250_adapters.safetensors[0m
+  [38;5;244m 275[0m    [1;32m0.190 ▼[0m    [1m   34[0m    [38;5;244m 47.8k[0m
+  [38;5;244m 300[0m    [1;35mval[0m [1m0.160[0m    [38;5;244m31.20s[0m
+[train_lora] val @ 300: 0.1604 (best; best 0.1604 @ 300)
+  [38;5;244m 300[0m    [1;32m0.144 ▼[0m    [1m   38[0m    [38;5;244m 52.1k[0m
+  [1;32msave[0m  [38;5;244m0000300_adapters.safetensors[0m
+  [38;5;244m 325[0m    [1;33m0.151 ▲[0m    [1m   30[0m    [38;5;244m 56.5k[0m
+  [38;5;244m 350[0m    [1;35mval[0m [1m0.189[0m    [38;5;244m32.64s[0m
+[train_lora] val @ 350: 0.1894 (no improvement 1/3; best 0.1604 @ 300)
+  [38;5;244m 350[0m    [1;32m0.103 ▼[0m    [1m   31[0m    [38;5;244m 60.8k[0m
+  [1;32msave[0m  [38;5;244m0000350_adapters.safetensors[0m
+  [38;5;244m 375[0m    [1;32m0.091 ▼[0m    [1m   37[0m    [38;5;244m 65.1k[0m
+  [38;5;244m 400[0m    [1;35mval[0m [1m0.176[0m    [38;5;244m29.97s[0m
+[train_lora] val @ 400: 0.1765 (no improvement 2/3; best 0.1604 @ 300)
+  [38;5;244m 400[0m    [1;32m0.082 ▼[0m    [1m   34[0m    [38;5;244m 69.5k[0m
+  [1;32msave[0m  [38;5;244m0000400_adapters.safetensors[0m
+  [38;5;244m 425[0m    [1;33m0.085 ▲[0m    [1m   34[0m    [38;5;244m 73.8k[0m
+  [38;5;244m 450[0m    [1;35mval[0m [1m0.184[0m    [38;5;244m29.03s[0m
+[train_lora] val @ 450: 0.1841 (no improvement 3/3; best 0.1604 @ 300)
+[train_lora] early stopping: val loss did not improve for 3 consecutive evals (best 0.1604 @ iter 300)
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:        eval/best_loss █▂▂▁▁▁▁▁▁▁
+wandb:     eval/duration_sec ▄▆▅█▂▂▄▅▂▁
+wandb:             eval/loss █▂▂▁▁▁▁▁▁▁
+wandb:    perf/iters_per_sec ▃▃▅▅▅▄▃▄▇█▄▇▁▂▅▄▄
+wandb:   perf/tokens_per_sec ▃▃▅▆▅▅▃▄▇█▄▇▁▂▆▄▄
+wandb:   perf/trained_tokens ▁▁▂▂▃▃▄▄▅▅▅▆▆▇▇██
+wandb: system/peak_memory_gb ▁▃▃▃▃▃▃▃▃▃▃▇▇██████
+wandb:   train/learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            train/loss █▄▃▃▃▃▂▂▂▂▂▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:           best_iter 300
+wandb:       best_val_loss 0.16041
+wandb:      eval/best_loss 0.16041
+wandb:   eval/duration_sec 29.0267
+wandb:           eval/loss 0.1841
+wandb:      peak_memory_gb 11.327
+wandb:  perf/iters_per_sec 0.19555
+wandb: perf/tokens_per_sec 33.77596
+wandb: perf/trained_tokens 73775
+wandb:              status early_stopped
+wandb:                  +5 ...
+wandb: 
+wandb: 🚀 View run run2_r8_lr2e4 at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/mic9jet7
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./experiments/run2_r8_lr2e4/wandb/run-20261126_165605-mic9jet7/logs
+
+[train_lora] status       early_stopped (val loss did not improve for 3 consecutive evals (best 0.1604 @ iter 300)), rc=-15
+[train_lora] best val     0.1604 @ iter 300 -> experiments/run2_r8_lr2e4/best_adapter/ (from adapters/run2_r8_lr2e4/0000300_adapters.safetensors)
+[train_lora] peak memory  11.327 GB, wall clock 42.6 min
+[train_lora] metrics      experiments/run2_r8_lr2e4/metrics.json
+
+[run_sweep] === [3/3] run3_r32_lr5e5 ===
+[run_sweep] "./.venv/bin/python" "./scripts/train_lora.py" --config configs/run3_r32_lr5e5.yaml --project faultiq --patience 3 --min-delta 0.0001
+[train_lora] run_name     run3_r32_lr5e5
+[train_lora] config       configs/run3_r32_lr5e5.yaml  ->  experiments/run3_r32_lr5e5/config_used.yaml
+[train_lora] adapters     adapters/run3_r32_lr5e5/
+[train_lora] W&B          project=faultiq mode=online (authenticated via WANDB_API_KEY (environment or .env))
+[train_lora] early stop   patience=3 evals, min_delta=0.0001
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: lohith_04 (lohith_04-iiitdm-kancheepuram) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run z1jsrjqu
+wandb: Tracking run with wandb version 0.31.2
+wandb: Run data is saved locally in ./experiments/run3_r32_lr5e5/wandb/run-20261126_173853-z1jsrjqu
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run run3_r32_lr5e5
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/z1jsrjqu
+[train_lora] launching: ./.venv/bin/python -u ./scripts/mlx_lora_shim.py --config ./configs/run3_r32_lr5e5.yaml --adapter-path adapters/run3_r32_lr5e5
+Loading configuration file ./configs/run3_r32_lr5e5.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 6642.40it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-3B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 32[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m./mlx_data[0m                                                                                        [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 5.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m4 · 1,032[0m                                                                                         [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m768[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.212% (6.554M/3085.939M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m3.194[0m    [38;5;244m27.94s[0m
+[train_lora] val @ 1: 3.1942 (best; best 3.1942 @ 1)
+  [38;5;244m  25[0m    [1;32m1.399 ▼[0m    [1m   41[0m    [38;5;244m  4.3k[0m
+  [38;5;244m  50[0m    [1;35mval[0m [1m0.709[0m    [38;5;244m29.14s[0m
+[train_lora] val @ 50: 0.7095 (best; best 0.7095 @ 50)
+  [38;5;244m  50[0m    [1;32m0.713 ▼[0m    [1m   40[0m    [38;5;244m  8.6k[0m
+  [1;32msave[0m  [38;5;244m0000050_adapters.safetensors[0m
+  [38;5;244m  75[0m    [1;32m0.543 ▼[0m    [1m   40[0m    [38;5;244m 13.0k[0m
+  [38;5;244m 100[0m    [1;35mval[0m [1m0.543[0m    [38;5;244m29.01s[0m
+[train_lora] val @ 100: 0.5430 (best; best 0.5430 @ 100)
+  [38;5;244m 100[0m    [1;32m0.511 ▼[0m    [1m   41[0m    [38;5;244m 17.4k[0m
+  [1;32msave[0m  [38;5;244m0000100_adapters.safetensors[0m
+  [38;5;244m 125[0m    [1;32m0.403 ▼[0m    [1m   40[0m    [38;5;244m 21.7k[0m
+  [38;5;244m 150[0m    [1;35mval[0m [1m0.382[0m    [38;5;244m28.92s[0m
+[train_lora] val @ 150: 0.3821 (best; best 0.3821 @ 150)
+  [38;5;244m 150[0m    [1;33m0.411 ▲[0m    [1m   42[0m    [38;5;244m 26.1k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 175[0m    [1;32m0.351 ▼[0m    [1m   40[0m    [38;5;244m 30.4k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.245[0m    [38;5;244m29.05s[0m
+[train_lora] val @ 200: 0.2452 (best; best 0.2452 @ 200)
+  [38;5;244m 200[0m    [1;32m0.279 ▼[0m    [1m   37[0m    [38;5;244m 34.8k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+  [38;5;244m 225[0m    [1;33m0.294 ▲[0m    [1m   40[0m    [38;5;244m 39.1k[0m
+  [38;5;244m 250[0m    [1;35mval[0m [1m0.264[0m    [38;5;244m30.32s[0m
+[train_lora] val @ 250: 0.2641 (no improvement 1/3; best 0.2452 @ 200)
+  [38;5;244m 250[0m    [1;32m0.273 ▼[0m    [1m   39[0m    [38;5;244m 43.4k[0m
+  [1;32msave[0m  [38;5;244m0000250_adapters.safetensors[0m
+  [38;5;244m 275[0m    [1;32m0.238 ▼[0m    [1m   33[0m    [38;5;244m 47.8k[0m
+  [38;5;244m 300[0m    [1;35mval[0m [1m0.207[0m    [38;5;244m31.52s[0m
+[train_lora] val @ 300: 0.2070 (best; best 0.2070 @ 300)
+  [38;5;244m 300[0m    [1;32m0.194 ▼[0m    [1m   36[0m    [38;5;244m 52.1k[0m
+  [1;32msave[0m  [38;5;244m0000300_adapters.safetensors[0m
+  [38;5;244m 325[0m    [1;32m0.194 ▼[0m    [1m   29[0m    [38;5;244m 56.5k[0m
+  [38;5;244m 350[0m    [1;35mval[0m [1m0.194[0m    [38;5;244m33.71s[0m
+[train_lora] val @ 350: 0.1937 (best; best 0.1937 @ 350)
+  [38;5;244m 350[0m    [1;32m0.131 ▼[0m    [1m   29[0m    [38;5;244m 60.8k[0m
+  [1;32msave[0m  [38;5;244m0000350_adapters.safetensors[0m
+  [38;5;244m 375[0m    [1;32m0.114 ▼[0m    [1m   35[0m    [38;5;244m 65.1k[0m
+  [38;5;244m 400[0m    [1;35mval[0m [1m0.192[0m    [38;5;244m31.96s[0m
+[train_lora] val @ 400: 0.1920 (best; best 0.1920 @ 400)
+  [38;5;244m 400[0m    [1;32m0.102 ▼[0m    [1m   33[0m    [38;5;244m 69.5k[0m
+  [1;32msave[0m  [38;5;244m0000400_adapters.safetensors[0m
+  [38;5;244m 425[0m    [1;33m0.105 ▲[0m    [1m   29[0m    [38;5;244m 73.8k[0m
+  [38;5;244m 450[0m    [1;35mval[0m [1m0.170[0m    [38;5;244m34.19s[0m
+[train_lora] val @ 450: 0.1700 (best; best 0.1700 @ 450)
+  [38;5;244m 450[0m    [1;32m0.085 ▼[0m    [1m   34[0m    [38;5;244m 78.1k[0m
+  [1;32msave[0m  [38;5;244m0000450_adapters.safetensors[0m
+  [38;5;244m 475[0m    [1;32m0.082 ▼[0m    [1m   27[0m    [38;5;244m 82.5k[0m
+  [38;5;244m 500[0m    [1;35mval[0m [1m0.159[0m    [38;5;244m36.13s[0m
+[train_lora] val @ 500: 0.1592 (best; best 0.1592 @ 500)
+  [38;5;244m 500[0m    [1;32m0.080 ▼[0m    [1m   29[0m    [38;5;244m 86.8k[0m
+  [1;32msave[0m  [38;5;244m0000500_adapters.safetensors[0m
+  [38;5;244m 525[0m    [1;33m0.081 ▲[0m    [1m   29[0m    [38;5;244m 91.2k[0m
+  [38;5;244m 550[0m    [1;35mval[0m [1m0.165[0m    [38;5;244m33.61s[0m
+[train_lora] val @ 550: 0.1648 (no improvement 1/3; best 0.1592 @ 500)
+  [38;5;244m 550[0m    [1;32m0.065 ▼[0m    [1m   30[0m    [38;5;244m 95.5k[0m
+  [1;32msave[0m  [38;5;244m0000550_adapters.safetensors[0m
+  [38;5;244m 575[0m    [1;33m0.075 ▲[0m    [1m   32[0m    [38;5;244m 99.9k[0m
+  [38;5;244m 600[0m    [1;35mval[0m [1m0.168[0m    [38;5;244m34.09s[0m
+[train_lora] val @ 600: 0.1682 (no improvement 2/3; best 0.1592 @ 500)
+  [38;5;244m 600[0m    [1;33m0.078 ▲[0m    [1m   33[0m    [38;5;244m104.2k[0m
+  [1;32msave[0m  [38;5;244m0000600_adapters.safetensors[0m
+  [38;5;244m 625[0m    [1;32m0.070 ▼[0m    [1m   29[0m    [38;5;244m108.5k[0m
+  [38;5;244m 650[0m    [1;35mval[0m [1m0.173[0m    [38;5;244m36.90s[0m
+[train_lora] val @ 650: 0.1732 (no improvement 3/3; best 0.1592 @ 500)
+[train_lora] early stopping: val loss did not improve for 3 consecutive evals (best 0.1592 @ iter 500)
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading output.log; uploading wandb-summary.json
+wandb: uploading history steps 25-26, summary, console lines 81-83
+wandb: 
+wandb: Run history:
+wandb:        eval/best_loss █▂▂▂▁▁▁▁▁▁▁▁▁▁
+wandb:     eval/duration_sec ▁▂▂▂▂▃▄▆▄▆▇▅▆█
+wandb:             eval/loss █▂▂▂▁▁▁▁▁▁▁▁▁▁
+wandb:    perf/iters_per_sec █▇▇▇▇█▇▆▇▇▄▅▂▂▅▄▂▄▁▂▂▂▃▄▂
+wandb:   perf/tokens_per_sec █▇▇█▇█▇▆▇▇▄▅▂▂▅▄▂▄▁▂▂▂▃▄▂
+wandb:   perf/trained_tokens ▁▁▂▂▂▂▃▃▃▄▄▄▅▅▅▅▆▆▆▇▇▇▇██
+wandb: system/peak_memory_gb ▁▃▃▃▃▃▃▄▄▄▄▇▇██████████████
+wandb:   train/learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            train/loss █▄▄▃▃▃▃▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:           best_iter 500
+wandb:       best_val_loss 0.15921
+wandb:      eval/best_loss 0.15921
+wandb:   eval/duration_sec 36.89802
+wandb:           eval/loss 0.17324
+wandb:      peak_memory_gb 11.424
+wandb:  perf/iters_per_sec 0.16575
+wandb: perf/tokens_per_sec 28.51559
+wandb: perf/trained_tokens 108472
+wandb:              status early_stopped
+wandb:                  +5 ...
+wandb: 
+wandb: 🚀 View run run3_r32_lr5e5 at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/z1jsrjqu
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./experiments/run3_r32_lr5e5/wandb/run-20261126_173853-z1jsrjqu/logs
+
+[train_lora] status       early_stopped (val loss did not improve for 3 consecutive evals (best 0.1592 @ iter 500)), rc=-15
+[train_lora] best val     0.1592 @ iter 500 -> experiments/run3_r32_lr5e5/best_adapter/ (from adapters/run3_r32_lr5e5/0000500_adapters.safetensors)
+[train_lora] peak memory  11.424 GB, wall clock 63.0 min
+[train_lora] metrics      experiments/run3_r32_lr5e5/metrics.json
+
+[run_sweep] sweep summary -> experiments/sweep_summary.csv
+[run_sweep] rank  run_name             r       lr best_step  best_val   train  peak GB    min  status
+[run_sweep] 1     run3_r32_lr5e5      32    5e-05       500    0.1592   0.070    11.42   63.0  early_stopped
+[run_sweep] 2     run2_r8_lr2e4        8    2e-04       300    0.1604   0.085    11.33   42.6  early_stopped
+[run_sweep] 3     run1_r16_lr1e4      16    1e-04       550    0.1628   0.061    11.36   67.6  early_stopped
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: lohith_04 (lohith_04-iiitdm-kancheepuram) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run ewqy5p81
+wandb: Tracking run with wandb version 0.31.2
+wandb: Run data is saved locally in ./experiments/wandb/run-20261126_184159-ewqy5p81
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run sweep_summary
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/ewqy5p81
+wandb: updating run metadata; uploading data; uploading artifact run-ewqy5p81-sweep_summary
+wandb: updating run metadata; uploading artifact run-ewqy5p81-sweep_summary
+wandb: uploading artifact run-ewqy5p81-sweep_summary
+wandb: uploading artifact run-ewqy5p81-sweep_summary; uploading wandb-metadata.json; uploading requirements.txt; uploading media/table/sweep_summary_0_4e91c41bb8a0e7dbafe6.table.json; uploading wandb-summary.json (+ 1 more)
+wandb: uploading artifact run-ewqy5p81-sweep_summary; uploading media/table/sweep_summary_0_4e91c41bb8a0e7dbafe6.table.json; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading artifact run-ewqy5p81-sweep_summary; uploading config.yaml
+wandb: uploading artifact run-ewqy5p81-sweep_summary
+wandb: uploading history steps 0-0, summary
+wandb: 
+wandb: Run summary:
+wandb:               winner run3_r32_lr5e5
+wandb:     winner_best_step 500
+wandb: winner_best_val_loss 0.15921
+wandb: 
+wandb: 🚀 View run sweep_summary at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/ewqy5p81
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ
+wandb: Synced 4 W&B file(s), 1 media file(s), 2 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./experiments/wandb/run-20261126_184159-ewqy5p81/logs
+[run_sweep] W&B table 'sweep_summary' logged: https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/ewqy5p81
+[run_sweep] winner       run3_r32_lr5e5 (best_val_loss 0.1592 @ step 500)
+[run_sweep] promoted     experiments/run3_r32_lr5e5/best_adapter/ -> adapters/  (adapters/winner_metadata.json)

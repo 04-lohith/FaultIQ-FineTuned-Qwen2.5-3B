@@ -1,0 +1,50 @@
+{"line": 1, "trap_type": "Boundary Trap", "category": "Database connection failure"}
+{"line": 2, "trap_type": "Boundary Trap", "category": "Database connection failure"}
+{"line": 3, "trap_type": "Boundary Trap", "category": "Database connection failure"}
+{"line": 4, "trap_type": "Boundary Trap", "category": "Database connection failure"}
+{"line": 5, "trap_type": "Implicit Clue", "category": "Database connection failure"}
+{"line": 6, "trap_type": "Implicit Clue", "category": "Database connection failure"}
+{"line": 7, "trap_type": "Implicit Clue", "category": "Database connection failure"}
+{"line": 8, "trap_type": "Multi-line Cloud Log", "category": "Database connection failure"}
+{"line": 9, "trap_type": "Multi-line Cloud Log", "category": "Database connection failure"}
+{"line": 10, "trap_type": "Multi-line Cloud Log", "category": "Database connection failure"}
+{"line": 11, "trap_type": "Boundary Trap", "category": "Network timeout"}
+{"line": 12, "trap_type": "Boundary Trap", "category": "Network timeout"}
+{"line": 13, "trap_type": "Boundary Trap", "category": "Network timeout"}
+{"line": 14, "trap_type": "Boundary Trap", "category": "Network timeout"}
+{"line": 15, "trap_type": "Implicit Clue", "category": "Network timeout"}
+{"line": 16, "trap_type": "Implicit Clue", "category": "Network timeout"}
+{"line": 17, "trap_type": "Implicit Clue", "category": "Network timeout"}
+{"line": 18, "trap_type": "Multi-line Cloud Log", "category": "Network timeout"}
+{"line": 19, "trap_type": "Multi-line Cloud Log", "category": "Network timeout"}
+{"line": 20, "trap_type": "Multi-line Cloud Log", "category": "Network timeout"}
+{"line": 21, "trap_type": "Boundary Trap", "category": "Configuration error"}
+{"line": 22, "trap_type": "Boundary Trap", "category": "Configuration error"}
+{"line": 23, "trap_type": "Boundary Trap", "category": "Configuration error"}
+{"line": 24, "trap_type": "Boundary Trap", "category": "Configuration error"}
+{"line": 25, "trap_type": "Implicit Clue", "category": "Configuration error"}
+{"line": 26, "trap_type": "Implicit Clue", "category": "Configuration error"}
+{"line": 27, "trap_type": "Implicit Clue", "category": "Configuration error"}
+{"line": 28, "trap_type": "Multi-line Cloud Log", "category": "Configuration error"}
+{"line": 29, "trap_type": "Multi-line Cloud Log", "category": "Configuration error"}
+{"line": 30, "trap_type": "Multi-line Cloud Log", "category": "Configuration error"}
+{"line": 31, "trap_type": "Boundary Trap", "category": "Authentication failure"}
+{"line": 32, "trap_type": "Boundary Trap", "category": "Authentication failure"}
+{"line": 33, "trap_type": "Boundary Trap", "category": "Authentication failure"}
+{"line": 34, "trap_type": "Boundary Trap", "category": "Authentication failure"}
+{"line": 35, "trap_type": "Implicit Clue", "category": "Authentication failure"}
+{"line": 36, "trap_type": "Implicit Clue", "category": "Authentication failure"}
+{"line": 37, "trap_type": "Implicit Clue", "category": "Authentication failure"}
+{"line": 38, "trap_type": "Multi-line Cloud Log", "category": "Authentication failure"}
+{"line": 39, "trap_type": "Multi-line Cloud Log", "category": "Authentication failure"}
+{"line": 40, "trap_type": "Multi-line Cloud Log", "category": "Authentication failure"}
+{"line": 41, "trap_type": "Boundary Trap", "category": "Memory exhaustion"}
+{"line": 42, "trap_type": "Boundary Trap", "category": "Memory exhaustion"}
+{"line": 43, "trap_type": "Boundary Trap", "category": "Memory exhaustion"}
+{"line": 44, "trap_type": "Boundary Trap", "category": "Memory exhaustion"}
+{"line": 45, "trap_type": "Implicit Clue", "category": "Memory exhaustion"}
+{"line": 46, "trap_type": "Implicit Clue", "category": "Memory exhaustion"}
+{"line": 47, "trap_type": "Implicit Clue", "category": "Memory exhaustion"}
+{"line": 48, "trap_type": "Multi-line Cloud Log", "category": "Memory exhaustion"}
+{"line": 49, "trap_type": "Multi-line Cloud Log", "category": "Memory exhaustion"}
+{"line": 50, "trap_type": "Multi-line Cloud Log", "category": "Memory exhaustion"}

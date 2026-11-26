@@ -1,0 +1,107 @@
+{
+  "a_base_parity": {
+    "checked": 20,
+    "identical": 20,
+    "mismatches": []
+  },
+  "a2_finetuned_parity": {
+    "checked": 20,
+    "identical": 20,
+    "mismatches": []
+  },
+  "a3_base_after_switch": {
+    "checked": 5,
+    "identical": 5,
+    "mismatches": []
+  },
+  "load_count": 1,
+  "b_gold7": {
+    "truth": "Database connection failure",
+    "unguarded": {
+      "category": "Database connection failure",
+      "reason": null,
+      "confidence": null,
+      "mode": "finetuned",
+      "needs_review": true,
+      "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGCLOCKLOGCLOCKLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOGLOG",
+      "quality": {
+        "strict_json": false,
+        "schema_valid": false,
+        "taxonomy_valid": true,
+        "confidence_valid": false,
+        "truncated": true,
+        "salvaged": true,
+        "latency_ms": 5457.4,
+        "tokens_per_sec": 50.5,
+        "prompt_tokens": 157,
+        "generation_tokens": 256
+      }
+    },
+    "guarded": {
+      "category": "Database connection failure",
+      "reason": "payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGHOURLOGMINUTELOGSECOND exited or failed to start.",
+      "confidence": 0.91,
+      "mode": "finetuned",
+      "needs_review": false,
+      "raw_output": "{\"category\": \"Database connection failure\", \"reason\": \"payments/app_rw PostgreSQL could not accept client connections because the server process started at LOG S-STARTTIMECLOCKLOGHOURLOGMINUTELOGSECOND exited or failed to start.\", \"confidence\": 0.91}",
+      "quality": {
+        "strict_json": true,
+        "schema_valid": true,
+        "taxonomy_valid": true,
+        "confidence_valid": true,
+        "truncated": false,
+        "salvaged": false,
+        "latency_ms": 1519.3,
+        "tokens_per_sec": 51.2,
+        "prompt_tokens": 157,
+        "generation_tokens": 58
+      }
+    },
+    "pass": true
+  },
+  "c_guarded_benchmark": {
+    "test": {
+      "n": 10,
+      "accuracy": 1.0,
+      "accuracy_unguarded_eval": 1.0,
+      "schema_valid": 1.0,
+      "needs_review": 0,
+      "truncated": 0,
+      "max_generation_tokens": 49,
+      "avg_latency_ms": 1182.72,
+      "avg_tokens_per_sec": 51.89,
+      "outputs_changed_vs_unguarded": [
+        5,
+        9
+      ],
+      "wrong": []
+    },
+    "gold_benchmark": {
+      "n": 10,
+      "accuracy": 0.9,
+      "accuracy_unguarded_eval": 0.8,
+      "schema_valid": 1.0,
+      "needs_review": 0,
+      "truncated": 0,
+      "max_generation_tokens": 58,
+      "avg_latency_ms": 1327.43,
+      "avg_tokens_per_sec": 51.57000000000001,
+      "outputs_changed_vs_unguarded": [
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "wrong": [
+        {
+          "idx": 6,
+          "true": "Database connection failure",
+          "pred": "Network timeout",
+          "needs_review": false
+        }
+      ]
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,165 @@
+loading run1_r16_lr1e4 (best_adapter)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2754.78it/s]
+
+test: 74 rows
+  [test   1/74] ✓ pred=Configuration error          true=Configuration error           38 tok  53.3 tok/s
+  [test   2/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  52.2 tok/s
+  [test   3/74] ✓ pred=Network timeout              true=Network timeout               46 tok  53.1 tok/s
+  [test   4/74] ✓ pred=Configuration error          true=Configuration error           38 tok  50.6 tok/s
+  [test   5/74] ✓ pred=Database connection failure  true=Database connection failure   42 tok  50.7 tok/s
+  [test   6/74] ✓ pred=Network timeout              true=Network timeout               46 tok  51.7 tok/s
+  [test   7/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  51.2 tok/s
+  [test   8/74] ✓ pred=Authentication failure       true=Authentication failure        49 tok  51.1 tok/s
+  [test   9/74] ✓ pred=Database connection failure  true=Database connection failure   42 tok  49.9 tok/s
+  [test  10/74] ✓ pred=Configuration error          true=Configuration error           39 tok  50.8 tok/s
+  [test  11/74] ✓ pred=Network timeout              true=Network timeout               46 tok  51.1 tok/s
+  [test  12/74] ✓ pred=Network timeout              true=Network timeout               37 tok  51.0 tok/s
+  [test  13/74] ✓ pred=Configuration error          true=Configuration error           45 tok  49.7 tok/s
+  [test  14/74] ✓ pred=Configuration error          true=Configuration error           39 tok  50.9 tok/s
+  [test  15/74] ✓ pred=Configuration error          true=Configuration error           39 tok  46.8 tok/s
+  [test  16/74] ✓ pred=Configuration error          true=Configuration error           45 tok  50.1 tok/s
+  [test  17/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  51.0 tok/s
+  [test  18/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  49.5 tok/s
+  [test  19/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             35 tok  45.9 tok/s
+  [test  20/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  49.7 tok/s
+  [test  21/74] ✓ pred=Network timeout              true=Network timeout               46 tok  51.8 tok/s
+  [test  22/74] ✓ pred=Network timeout              true=Network timeout               46 tok  43.1 tok/s
+  [test  23/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  43.1 tok/s
+  [test  24/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  51.4 tok/s
+  [test  25/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  47.9 tok/s
+  [test  26/74] ✓ pred=Network timeout              true=Network timeout               37 tok  50.3 tok/s
+  [test  27/74] ✗ pred=INVALID                      true=Database connection failure   46 tok  52.0 tok/s  (non-strict JSON)
+  [test  28/74] ✓ pred=Configuration error          true=Configuration error           45 tok  51.2 tok/s
+  [test  29/74] ✓ pred=Configuration error          true=Configuration error           38 tok  51.2 tok/s
+  [test  30/74] ✗ pred=INVALID                      true=Database connection failure   46 tok  49.9 tok/s  (non-strict JSON)
+  [test  31/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  51.6 tok/s
+  [test  32/74] ✓ pred=Authentication failure       true=Authentication failure        43 tok  52.4 tok/s
+  [test  33/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  52.6 tok/s
+  [test  34/74] ✓ pred=Configuration error          true=Configuration error           39 tok  53.4 tok/s
+  [test  35/74] ✓ pred=Network timeout              true=Network timeout               36 tok  50.1 tok/s
+  [test  36/74] ✗ pred=INVALID                      true=Database connection failure   46 tok  51.9 tok/s  (non-strict JSON)
+  [test  37/74] ✓ pred=Authentication failure       true=Authentication failure        43 tok  52.2 tok/s
+  [test  38/74] ✓ pred=Configuration error          true=Configuration error           38 tok  52.3 tok/s
+  [test  39/74] ✓ pred=Network timeout              true=Network timeout               44 tok  52.0 tok/s
+  [test  40/74] ✓ pred=Authentication failure       true=Authentication failure        43 tok  51.2 tok/s
+  [test  41/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             37 tok  52.1 tok/s
+  [test  42/74] ✓ pred=Network timeout              true=Network timeout               46 tok  51.9 tok/s
+  [test  43/74] ✓ pred=Network timeout              true=Network timeout               46 tok  52.1 tok/s
+  [test  44/74] ✓ pred=Database connection failure  true=Database connection failure   33 tok  50.6 tok/s
+  [test  45/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  52.9 tok/s
+  [test  46/74] ✓ pred=Database connection failure  true=Database connection failure   42 tok  51.9 tok/s
+  [test  47/74] ✓ pred=Authentication failure       true=Authentication failure        44 tok  52.9 tok/s
+  [test  48/74] ✗ pred=INVALID                      true=Database connection failure   46 tok  53.1 tok/s  (non-strict JSON)
+  [test  49/74] ✓ pred=Network timeout              true=Network timeout               46 tok  52.5 tok/s
+  [test  50/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  52.2 tok/s
+  [test  51/74] ✓ pred=Authentication failure       true=Authentication failure        49 tok  52.5 tok/s
+  [test  52/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             37 tok  52.0 tok/s
+  [test  53/74] ✓ pred=Database connection failure  true=Database connection failure   33 tok  52.7 tok/s
+  [test  54/74] ✓ pred=Database connection failure  true=Database connection failure   42 tok  49.3 tok/s
+  [test  55/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  52.2 tok/s
+  [test  56/74] ✓ pred=Configuration error          true=Configuration error           39 tok  53.0 tok/s
+  [test  57/74] ✓ pred=Authentication failure       true=Authentication failure        44 tok  50.3 tok/s
+  [test  58/74] ✓ pred=Database connection failure  true=Database connection failure   33 tok  52.8 tok/s
+  [test  59/74] ✓ pred=Configuration error          true=Configuration error           39 tok  52.0 tok/s
+  [test  60/74] ✓ pred=Configuration error          true=Configuration error           45 tok  52.9 tok/s
+  [test  61/74] ✓ pred=Database connection failure  true=Database connection failure   33 tok  53.0 tok/s
+  [test  62/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  51.2 tok/s
+  [test  63/74] ✗ pred=INVALID                      true=Database connection failure   46 tok  52.4 tok/s  (non-strict JSON)
+  [test  64/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  51.8 tok/s
+  [test  65/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  51.5 tok/s
+  [test  66/74] ✓ pred=Network timeout              true=Network timeout               44 tok  51.9 tok/s
+  [test  67/74] ✓ pred=Configuration error          true=Configuration error           45 tok  49.4 tok/s
+  [test  68/74] ✓ pred=Authentication failure       true=Authentication failure        43 tok  48.5 tok/s
+  [test  69/74] ✓ pred=Network timeout              true=Network timeout               36 tok  50.5 tok/s
+  [test  70/74] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  48.5 tok/s
+  [test  71/74] ✓ pred=Authentication failure       true=Authentication failure        45 tok  49.2 tok/s
+  [test  72/74] ✓ pred=Authentication failure       true=Authentication failure        44 tok  46.9 tok/s
+  [test  73/74] ✓ pred=Network timeout              true=Network timeout               37 tok  50.2 tok/s
+  [test  74/74] ✓ pred=Database connection failure  true=Database connection failure   33 tok  50.2 tok/s
+
+gold_benchmark: 50 rows
+  [gold_benchmark   1/50] ✓ pred=Database connection failure  true=Database connection failure   33 tok  51.7 tok/s
+  [gold_benchmark   2/50] ✓ pred=Database connection failure  true=Database connection failure   36 tok  50.6 tok/s
+  [gold_benchmark   3/50] ✓ pred=Database connection failure  true=Database connection failure   32 tok  51.9 tok/s
+  [gold_benchmark   4/50] ✓ pred=Database connection failure  true=Database connection failure   40 tok  50.0 tok/s
+  [gold_benchmark   5/50] ✓ pred=Database connection failure  true=Database connection failure   46 tok  48.0 tok/s
+  [gold_benchmark   6/50] ✗ pred=Network timeout              true=Database connection failure   34 tok  49.5 tok/s
+  [gold_benchmark   7/50] ✓ pred=Database connection failure  true=Database connection failure   41 tok  51.0 tok/s
+  [gold_benchmark   8/50] ✗ pred=INVALID                      true=Database connection failure   33 tok  52.2 tok/s  (non-strict JSON)
+  [gold_benchmark   9/50] ✓ pred=Database connection failure  true=Database connection failure   38 tok  51.4 tok/s
+  [gold_benchmark  10/50] ✓ pred=Database connection failure  true=Database connection failure   37 tok  51.6 tok/s
+  [gold_benchmark  11/50] ✓ pred=Network timeout              true=Network timeout               37 tok  51.8 tok/s
+  [gold_benchmark  12/50] ✓ pred=Network timeout              true=Network timeout               40 tok  50.7 tok/s
+  [gold_benchmark  13/50] ✓ pred=Network timeout              true=Network timeout               37 tok  49.8 tok/s
+  [gold_benchmark  14/50] ✓ pred=Network timeout              true=Network timeout               41 tok  50.3 tok/s
+  [gold_benchmark  15/50] ✓ pred=Network timeout              true=Network timeout               37 tok  49.3 tok/s
+  [gold_benchmark  16/50] ✓ pred=Network timeout              true=Network timeout               44 tok  49.4 tok/s
+  [gold_benchmark  17/50] ✓ pred=Network timeout              true=Network timeout               39 tok  44.9 tok/s
+  [gold_benchmark  18/50] ✓ pred=Network timeout              true=Network timeout               33 tok  49.3 tok/s
+  [gold_benchmark  19/50] ✓ pred=Network timeout              true=Network timeout               33 tok  48.2 tok/s
+  [gold_benchmark  20/50] ✓ pred=Network timeout              true=Network timeout               33 tok  49.8 tok/s
+  [gold_benchmark  21/50] ✓ pred=Configuration error          true=Configuration error           44 tok  50.8 tok/s
+  [gold_benchmark  22/50] ✓ pred=Configuration error          true=Configuration error           38 tok  49.5 tok/s
+  [gold_benchmark  23/50] ✓ pred=Configuration error          true=Configuration error           36 tok  41.8 tok/s
+  [gold_benchmark  24/50] ✗ pred=Authentication failure       true=Configuration error           41 tok  49.3 tok/s
+  [gold_benchmark  25/50] ✓ pred=Configuration error          true=Configuration error           34 tok  48.4 tok/s
+  [gold_benchmark  26/50] ✓ pred=Configuration error          true=Configuration error           36 tok  51.3 tok/s
+  [gold_benchmark  27/50] ✗ pred=INVALID                      true=Configuration error           44 tok  50.3 tok/s
+  [gold_benchmark  28/50] ✓ pred=Configuration error          true=Configuration error           36 tok  51.0 tok/s
+  [gold_benchmark  29/50] ✓ pred=Configuration error          true=Configuration error           46 tok  48.9 tok/s
+  [gold_benchmark  30/50] ✓ pred=Configuration error          true=Configuration error           37 tok  46.2 tok/s
+  [gold_benchmark  31/50] ✓ pred=Authentication failure       true=Authentication failure        50 tok  47.1 tok/s
+  [gold_benchmark  32/50] ✓ pred=Authentication failure       true=Authentication failure        42 tok  46.2 tok/s
+  [gold_benchmark  33/50] ✗ pred=Configuration error          true=Authentication failure        45 tok  46.5 tok/s
+  [gold_benchmark  34/50] ✓ pred=Authentication failure       true=Authentication failure        43 tok  47.8 tok/s
+  [gold_benchmark  35/50] ✓ pred=Authentication failure       true=Authentication failure        51 tok  46.9 tok/s
+  [gold_benchmark  36/50] ✗ pred=Network timeout              true=Authentication failure        38 tok  46.9 tok/s
+  [gold_benchmark  37/50] ✓ pred=Authentication failure       true=Authentication failure        41 tok  46.7 tok/s
+  [gold_benchmark  38/50] ✓ pred=Authentication failure       true=Authentication failure        36 tok  48.0 tok/s
+  [gold_benchmark  39/50] ✓ pred=Authentication failure       true=Authentication failure        46 tok  48.1 tok/s
+  [gold_benchmark  40/50] ✗ pred=Configuration error          true=Authentication failure        42 tok  48.0 tok/s
+  [gold_benchmark  41/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             44 tok  44.6 tok/s
+  [gold_benchmark  42/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             37 tok  46.4 tok/s
+  [gold_benchmark  43/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             39 tok  48.7 tok/s
+  [gold_benchmark  44/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             34 tok  49.1 tok/s
+  [gold_benchmark  45/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             41 tok  48.9 tok/s
+  [gold_benchmark  46/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             40 tok  46.1 tok/s
+  [gold_benchmark  47/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             35 tok  45.2 tok/s
+  [gold_benchmark  48/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             37 tok  50.5 tok/s
+  [gold_benchmark  49/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             37 tok  50.4 tok/s
+  [gold_benchmark  50/50] ✓ pred=Memory exhaustion            true=Memory exhaustion             44 tok  49.4 tok/s
+
+=== run1_r16_lr1e4 (best_adapter) ===
+dataset            n  strict  lenient  schema    acc  macroF1    wF1    ECE  tok/s  lat s
+-----------------------------------------------------------------------------------------
+test              74   93.2%    93.2%   93.2%  93.2%    0.957  0.959  0.090   50.9   1.21
+gold_benchmark    50   98.0%    98.0%   98.0%  86.0%    0.875  0.875  0.049   48.8   1.47
+
+test: per-class (P / R / F1, support)
+  Authentication failure          1.00  1.00  1.00   15
+  Database connection failure     1.00  0.64  0.78   14
+  Memory exhaustion               1.00  1.00  1.00   15
+  Network timeout                 1.00  1.00  1.00   15
+  Configuration error             1.00  1.00  1.00   15
+  confusion (rows=true, cols=pred):         Auth    DB   Mem   Net  Conf   INV
+                                    Auth      15     0     0     0     0     0
+                                    DB         0     9     0     0     0     5
+                                    Mem        0     0    15     0     0     0
+                                    Net        0     0     0    15     0     0
+                                    Conf       0     0     0     0    15     0
+
+gold_benchmark: per-class (P / R / F1, support)
+  Authentication failure          0.88  0.70  0.78   10
+  Database connection failure     1.00  0.80  0.89   10
+  Memory exhaustion               1.00  1.00  1.00   10
+  Network timeout                 0.83  1.00  0.91   10
+  Configuration error             0.80  0.80  0.80   10
+  confusion (rows=true, cols=pred):         Auth    DB   Mem   Net  Conf   INV
+                                    Auth       7     0     0     1     2     0
+                                    DB         0     8     0     1     0     1
+                                    Mem        0     0    10     0     0     0
+                                    Net        0     0     0    10     0     0
+                                    Conf       1     0     0     0     8     1
+  accuracy by trap type: Boundary Trap 90% (n=20), Implicit Clue 80% (n=15), Multi-line Cloud Log 87% (n=15)
+
+saved eval/run1_r16_lr1e4_results.json  (wall clock 163s, peak memory 2.478 GB)

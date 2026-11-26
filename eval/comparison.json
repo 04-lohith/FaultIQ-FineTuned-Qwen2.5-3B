@@ -1,0 +1,1401 @@
+{
+  "generated_at": "2026-11-26T13:45:29.153420+00:00",
+  "datasets": [
+    "test",
+    "gold_benchmark"
+  ],
+  "models": [
+    {
+      "name": "base",
+      "rank": null,
+      "result_file": "eval/base_results.json",
+      "adapter_path": null,
+      "best_val_loss": null,
+      "pooled_heldout": {
+        "n": 124,
+        "accuracy": 0.8951612903225806,
+        "macro_f1": 0.8908445821430234,
+        "weighted_f1": 0.8920865376017321,
+        "schema_validity": 0.04838709677419355
+      },
+      "datasets": {
+        "test": {
+          "n": 74,
+          "json_validity_strict": 1.0,
+          "json_validity_lenient": 1.0,
+          "schema_validity": 0.013513513513513514,
+          "invalid_category_rate": 0.0,
+          "accuracy": 0.9324324324324325,
+          "macro_f1": 0.9279503105590063,
+          "weighted_f1": 0.9299143864361257,
+          "macro_precision": 0.95,
+          "macro_recall": 0.9285714285714285,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.6428571428571429,
+              "f1": 0.782608695652174,
+              "support": 14,
+              "tp": 9,
+              "fp": 0,
+              "fn": 5
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 15,
+              "tp": 15,
+              "fp": 5,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                15,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                0,
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Configuration error": 15,
+            "Memory exhaustion": 15,
+            "Network timeout": 20,
+            "Database connection failure": 9,
+            "Authentication failure": 15
+          },
+          "avg_latency_sec": 1.2088956627293728,
+          "avg_generation_tps": 53.46561080724977,
+          "avg_prompt_tps": 395.66150793924237,
+          "avg_generation_tokens": 44.486486486486484,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 1,
+            "ece": 0.0,
+            "mean_confidence": 1.0,
+            "mean_confidence_correct": 1.0,
+            "mean_confidence_incorrect": null
+          }
+        },
+        "gold_benchmark": {
+          "n": 50,
+          "json_validity_strict": 1.0,
+          "json_validity_lenient": 1.0,
+          "schema_validity": 0.1,
+          "invalid_category_rate": 0.0,
+          "accuracy": 0.84,
+          "macro_f1": 0.8337035513506101,
+          "weighted_f1": 0.8337035513506101,
+          "macro_precision": 0.8916666666666668,
+          "macro_recall": 0.8400000000000001,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 10,
+              "tp": 10,
+              "fp": 2,
+              "fn": 0
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10,
+              "tp": 5,
+              "fp": 0,
+              "fn": 5
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693,
+              "support": 10,
+              "tp": 10,
+              "fp": 6,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10,
+              "tp": 7,
+              "fp": 0,
+              "fn": 3
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                10,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                7,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Network timeout": 16,
+            "Database connection failure": 5,
+            "Authentication failure": 12,
+            "Configuration error": 7,
+            "Memory exhaustion": 10
+          },
+          "avg_latency_sec": 1.483863785059948,
+          "avg_generation_tps": 50.39482175583739,
+          "avg_prompt_tps": 332.29888966897573,
+          "avg_generation_tokens": 46.88,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 5,
+            "ece": 0.19999999999999996,
+            "mean_confidence": 1.0,
+            "mean_confidence_correct": 1.0,
+            "mean_confidence_incorrect": 1.0
+          },
+          "accuracy_by_trap_type": {
+            "Boundary Trap": {
+              "n": 20,
+              "accuracy": 0.7
+            },
+            "Implicit Clue": {
+              "n": 15,
+              "accuracy": 0.9333333333333333
+            },
+            "Multi-line Cloud Log": {
+              "n": 15,
+              "accuracy": 0.9333333333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "run1_r16_lr1e4",
+      "rank": 16,
+      "result_file": "eval/run1_r16_lr1e4_results.json",
+      "adapter_path": "experiments/run1_r16_lr1e4/best_adapter",
+      "best_val_loss": 0.1627683937549591,
+      "pooled_heldout": {
+        "n": 124,
+        "accuracy": 0.9032258064516129,
+        "macro_f1": 0.925494684177611,
+        "weighted_f1": 0.9262707034638583,
+        "schema_validity": 0.9516129032258065
+      },
+      "datasets": {
+        "test": {
+          "n": 74,
+          "json_validity_strict": 0.9324324324324325,
+          "json_validity_lenient": 0.9324324324324325,
+          "schema_validity": 0.9324324324324325,
+          "invalid_category_rate": 0.06756756756756757,
+          "accuracy": 0.9324324324324325,
+          "macro_f1": 0.9565217391304348,
+          "weighted_f1": 0.9588719153936546,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9285714285714285,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.6428571428571429,
+              "f1": 0.782608695652174,
+              "support": 14,
+              "tp": 9,
+              "fp": 0,
+              "fn": 5
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                15,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Configuration error": 15,
+            "Memory exhaustion": 15,
+            "Network timeout": 15,
+            "Database connection failure": 9,
+            "Authentication failure": 15,
+            "INVALID": 5
+          },
+          "avg_latency_sec": 1.2052693637705414,
+          "avg_generation_tps": 50.93135418250943,
+          "avg_prompt_tps": 374.41677419672834,
+          "avg_generation_tokens": 41.37837837837838,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 69,
+            "ece": 0.0895652173913053,
+            "mean_confidence": 0.9104347826086947,
+            "mean_confidence_correct": 0.9104347826086947,
+            "mean_confidence_incorrect": null
+          }
+        },
+        "gold_benchmark": {
+          "n": 50,
+          "json_validity_strict": 0.98,
+          "json_validity_lenient": 0.98,
+          "schema_validity": 0.98,
+          "invalid_category_rate": 0.04,
+          "accuracy": 0.86,
+          "macro_f1": 0.8751515151515152,
+          "weighted_f1": 0.875151515151515,
+          "macro_precision": 0.9016666666666667,
+          "macro_recall": 0.86,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 0.875,
+              "recall": 0.7,
+              "f1": 0.7777777777777777,
+              "support": 10,
+              "tp": 7,
+              "fp": 1,
+              "fn": 3
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.888888888888889,
+              "support": 10,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 10,
+              "tp": 10,
+              "fp": 2,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8000000000000002,
+              "support": 10,
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                8,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                8,
+                1
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Database connection failure": 8,
+            "Network timeout": 12,
+            "INVALID": 2,
+            "Configuration error": 10,
+            "Authentication failure": 8,
+            "Memory exhaustion": 10
+          },
+          "avg_latency_sec": 1.4738375899402307,
+          "avg_generation_tps": 48.805171452082256,
+          "avg_prompt_tps": 271.5099352612216,
+          "avg_generation_tokens": 39.16,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 49,
+            "ece": 0.04877551020408133,
+            "mean_confidence": 0.9263265306122446,
+            "mean_confidence_correct": 0.9279069767441859,
+            "mean_confidence_incorrect": 0.915
+          },
+          "accuracy_by_trap_type": {
+            "Boundary Trap": {
+              "n": 20,
+              "accuracy": 0.9
+            },
+            "Implicit Clue": {
+              "n": 15,
+              "accuracy": 0.8
+            },
+            "Multi-line Cloud Log": {
+              "n": 15,
+              "accuracy": 0.8666666666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "run2_r8_lr2e4",
+      "rank": 8,
+      "result_file": "eval/run2_r8_lr2e4_results.json",
+      "adapter_path": "experiments/run2_r8_lr2e4/best_adapter",
+      "best_val_loss": 0.16041059792041779,
+      "pooled_heldout": {
+        "n": 124,
+        "accuracy": 0.9596774193548387,
+        "macro_f1": 0.9633671421745955,
+        "weighted_f1": 0.963422347037855,
+        "schema_validity": 0.9919354838709677
+      },
+      "datasets": {
+        "test": {
+          "n": 74,
+          "json_validity_strict": 1.0,
+          "json_validity_lenient": 1.0,
+          "schema_validity": 1.0,
+          "invalid_category_rate": 0.0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14,
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                15,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Configuration error": 15,
+            "Memory exhaustion": 15,
+            "Network timeout": 15,
+            "Database connection failure": 14,
+            "Authentication failure": 15
+          },
+          "avg_latency_sec": 1.4846074302301064,
+          "avg_generation_tps": 48.300758531000895,
+          "avg_prompt_tps": 234.70135609178587,
+          "avg_generation_tokens": 41.41891891891892,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 74,
+            "ece": 0.06256756756756843,
+            "mean_confidence": 0.9374324324324316,
+            "mean_confidence_correct": 0.9374324324324316,
+            "mean_confidence_incorrect": null
+          }
+        },
+        "gold_benchmark": {
+          "n": 50,
+          "json_validity_strict": 0.98,
+          "json_validity_lenient": 0.98,
+          "schema_validity": 0.98,
+          "invalid_category_rate": 0.02,
+          "accuracy": 0.9,
+          "macro_f1": 0.9080170122275387,
+          "weighted_f1": 0.9080170122275385,
+          "macro_precision": 0.9244444444444445,
+          "macro_recall": 0.9,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8,
+              "f1": 0.8421052631578948,
+              "support": 10,
+              "tp": 8,
+              "fp": 1,
+              "fn": 2
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.888888888888889,
+              "support": 10,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 10,
+              "tp": 10,
+              "fp": 2,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "support": 10,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                8,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                8,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                9,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Database connection failure": 8,
+            "Network timeout": 12,
+            "INVALID": 1,
+            "Configuration error": 10,
+            "Authentication failure": 9,
+            "Memory exhaustion": 10
+          },
+          "avg_latency_sec": 1.6798311392599135,
+          "avg_generation_tps": 48.20955708372578,
+          "avg_prompt_tps": 235.54159483040976,
+          "avg_generation_tokens": 43.96,
+          "hit_max_tokens": 1,
+          "calibration": {
+            "n_with_confidence": 49,
+            "ece": 0.018571428571427906,
+            "mean_confidence": 0.9369387755102034,
+            "mean_confidence_correct": 0.9373333333333329,
+            "mean_confidence_incorrect": 0.9325000000000001
+          },
+          "accuracy_by_trap_type": {
+            "Boundary Trap": {
+              "n": 20,
+              "accuracy": 0.95
+            },
+            "Implicit Clue": {
+              "n": 15,
+              "accuracy": 0.8
+            },
+            "Multi-line Cloud Log": {
+              "n": 15,
+              "accuracy": 0.9333333333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "run3_r32_lr5e5",
+      "rank": 32,
+      "result_file": "eval/run3_r32_lr5e5_results.json",
+      "adapter_path": "experiments/run3_r32_lr5e5/best_adapter",
+      "best_val_loss": 0.1592148393392563,
+      "pooled_heldout": {
+        "n": 124,
+        "accuracy": 0.9596774193548387,
+        "macro_f1": 0.9635782142644291,
+        "weighted_f1": 0.9634560756354704,
+        "schema_validity": 1.0
+      },
+      "datasets": {
+        "test": {
+          "n": 74,
+          "json_validity_strict": 1.0,
+          "json_validity_lenient": 1.0,
+          "schema_validity": 1.0,
+          "invalid_category_rate": 0.0,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14,
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                15,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Configuration error": 15,
+            "Memory exhaustion": 15,
+            "Network timeout": 15,
+            "Database connection failure": 14,
+            "Authentication failure": 15
+          },
+          "avg_latency_sec": 1.668502687459762,
+          "avg_generation_tps": 45.4803094011175,
+          "avg_prompt_tps": 205.9909875155167,
+          "avg_generation_tokens": 42.391891891891895,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 74,
+            "ece": 0.06689189189189271,
+            "mean_confidence": 0.9331081081081073,
+            "mean_confidence_correct": 0.9331081081081073,
+            "mean_confidence_incorrect": null
+          }
+        },
+        "gold_benchmark": {
+          "n": 50,
+          "json_validity_strict": 1.0,
+          "json_validity_lenient": 1.0,
+          "schema_validity": 1.0,
+          "invalid_category_rate": 0.02,
+          "accuracy": 0.9,
+          "macro_f1": 0.9083709273182958,
+          "weighted_f1": 0.9083709273182958,
+          "macro_precision": 0.9195959595959596,
+          "macro_recall": 0.9,
+          "per_class": {
+            "Authentication failure": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8,
+              "f1": 0.8421052631578948,
+              "support": 10,
+              "tp": 8,
+              "fp": 1,
+              "fn": 2
+            },
+            "Database connection failure": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9473684210526316,
+              "support": 10,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "Memory exhaustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "Network timeout": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "support": 10,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "Configuration error": {
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8000000000000002,
+              "support": 10,
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            }
+          },
+          "confusion_matrix": {
+            "rows_true": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error"
+            ],
+            "cols_pred": [
+              "Authentication failure",
+              "Database connection failure",
+              "Memory exhaustion",
+              "Network timeout",
+              "Configuration error",
+              "INVALID"
+            ],
+            "matrix": [
+              [
+                8,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                9,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                8,
+                1
+              ]
+            ]
+          },
+          "predicted_distribution": {
+            "Database connection failure": 9,
+            "Network timeout": 11,
+            "Configuration error": 10,
+            "Authentication failure": 9,
+            "INVALID": 1,
+            "Memory exhaustion": 10
+          },
+          "avg_latency_sec": 2.0660690133602473,
+          "avg_generation_tps": 42.02847602828914,
+          "avg_prompt_tps": 173.86003330816925,
+          "avg_generation_tokens": 41.62,
+          "hit_max_tokens": 0,
+          "calibration": {
+            "n_with_confidence": 50,
+            "ece": 0.025799999999999934,
+            "mean_confidence": 0.9258,
+            "mean_confidence_correct": 0.9246666666666665,
+            "mean_confidence_incorrect": 0.9359999999999999
+          },
+          "accuracy_by_trap_type": {
+            "Boundary Trap": {
+              "n": 20,
+              "accuracy": 0.9
+            },
+            "Implicit Clue": {
+              "n": 15,
+              "accuracy": 0.8666666666666667
+            },
+            "Multi-line Cloud Log": {
+              "n": 15,
+              "accuracy": 0.9333333333333333
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selection": {
+    "rule": "max pooled (test+gold) macro F1, tiebreak accuracy; prefer smaller rank within 0.5 pp",
+    "winner": "run2_r8_lr2e4",
+    "reason": "run2_r8_lr2e4 (rank 8) is within 0.5 pp macro F1 of the leader run3_r32_lr5e5 (rank 32; 0.9634 vs 0.9636), so the smaller adapter wins the tie.",
+    "val_loss_winner": "run3_r32_lr5e5",
+    "overturns_val_loss": true,
+    "overturn_note": "Validation loss ranked run3_r32_lr5e5 first (0.1592 vs 0.1604), but the gap is within noise on 48 validation rows and val loss measures token-level likelihood of the whole JSON (category + free-text reason + confidence), not whether the category is right. On the 124 held-out rows the benchmark task metric is pooled macro F1 0.9634 for run2_r8_lr2e4 vs 0.9636 for run3_r32_lr5e5. run2_r8_lr2e4 (rank 8) is within 0.5 pp macro F1 of the leader run3_r32_lr5e5 (rank 32; 0.9634 vs 0.9636), so the smaller adapter wins the tie."
+  },
+  "wins_regressions": {
+    "test": {
+      "wins": [
+        {
+          "idx": 27,
+          "input": "2025-11-03T13:47:30Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-2.nacosdb-mysql.default on <IP>:53: no such host]",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "nacosdb-mysql's MySQL backend did not answer on port 53, so xenon could not connect.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a readiness probe failed due to a dial tcp error during the connection attempt to the database, suggesting a network timeout issue.\",\n  \"confidence\": 95\n}"
+        },
+        {
+          "idx": 30,
+          "input": "2025-11-03T14:09:54Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-0.nacosdb-mysql.default on <IP>:53: no such host]",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "nacosdb-mysql's MySQL backend did not answer on port 53, so xenon could not open a connection.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a readiness probe failed due to a dial tcp error during the connection attempt to the database, suggesting a network timeout issue.\",\n  \"confidence\": 95\n}"
+        },
+        {
+          "idx": 36,
+          "input": "2025-11-03T17:37:38Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-1.nacosdb-mysql.default on <IP>:53: no such host]",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "nacosdb-mysql's MySQL backend did not answer on port 53, so xenon could not reach it.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a readiness probe failed due to a dial tcp error during the connection attempt to the database, suggesting a network timeout issue.\",\n  \"confidence\": 95\n}"
+        },
+        {
+          "idx": 48,
+          "input": "2025-11-03T14:42:24Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-2.nacosdb-mysql.default on <IP>:53: no such host]",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "nacosdb-mysql's MySQL backend did not answer on port 53, so xenon could not connect.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a readiness probe failed due to a dial tcp error during the connection attempt to the database, suggesting a network timeout issue.\",\n  \"confidence\": 95\n}"
+        },
+        {
+          "idx": 63,
+          "input": "2025-11-03T15:06:26Z [anomod/TT] service=nacosdb-mysql | level=WARN | msg=Readiness probe failed: xenon.go:49: unexpected error: get.client.error[dial tcp: lookup nacosdb-mysql-1.nacosdb-mysql.default on <IP>:53: no such host]",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "nacosdb-mysql's MySQL backend did not answer on port 53, so xenon could not reach it.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a readiness probe failed due to a dial tcp error during the connection attempt to the database, suggesting a network timeout issue.\",\n  \"confidence\": 95\n}"
+        }
+      ],
+      "regressions": []
+    },
+    "gold_benchmark": {
+      "wins": [
+        {
+          "idx": 1,
+          "input": "2026-03-04T09:12:44.218Z level=error service=order-svc msg=\"startup db ping failed\" err=\"failed to connect to `host=<IP> user=orders database=orders`: dial error (dial tcp <IP>:5432: i/o timeout)\" attempt=3/5",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "order-svc timed out opening a TCP connection to the MySQL server on port 5432.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The connection attempt to the database server timed out due to a network issue.\",\n  \"confidence\": 90\n}",
+          "trap_type": "Boundary Trap"
+        },
+        {
+          "idx": 2,
+          "input": "pymongo.errors.ServerSelectionTimeoutError: <IP>:27017: timed out (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: <UUID>, topology_type: Unknown, servers: [<ServerDescription ('<IP>', 27017) server_type: Unknown, rtt: None, error=NetworkTimeout('<IP>:27017: timed out')>]>",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "The MongoDB connection timed out because no server responded within the configured connect or socket timeout.",
+          "ft_confidence": 0.97,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"MongoDB connection attempt timed out due to configured timeouts and lack of response from the server.\",\n  \"confidence\": 1\n}",
+          "trap_type": "Boundary Trap"
+        },
+        {
+          "idx": 3,
+          "input": "[ioredis] Unhandled error event: Error: connect ETIMEDOUT\n    at Socket.<anonymous> (/srv/app/node_modules/ioredis/built/Redis.js:170:41) {errorno: 'ETIMEDOUT', code: 'ETIMEDOUT', syscall: 'connect', host: 'sessions-cache.<RESOURCE_ID>.cache.amazonaws.com', port: 6379}",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "ioredis could not open a TCP connection to the Redis server on port 6379 within the connection timeout.",
+          "ft_confidence": 0.96,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The connection to Redis server timed out due to a network timeout.\",\n  \"confidence\": 100\n}",
+          "trap_type": "Boundary Trap"
+        },
+        {
+          "idx": 4,
+          "input": "HikariPool-2 - Exception during pool initialization.\ncom.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.\nCaused by: java.net.SocketTimeoutException: Connect timed out (<IP>:3306)",
+          "true": "Database connection failure",
+          "base_pred": "Network timeout",
+          "ft_pred": "Database connection failure",
+          "ft_reason": "HikariCP could not open a socket to MySQL Server on port 3306 within the connection attempt timeout.",
+          "ft_confidence": 0.95,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"The log indicates a communications link failure due to a socket timeout, which is a common issue when a network connection is not established or is taking too long to respond.\",\n  \"confidence\": 95\n}",
+          "trap_type": "Boundary Trap"
+        },
+        {
+          "idx": 21,
+          "input": "botocore.exceptions.ClientError: An error occurred (AccessDenied) when calling the PutObject operation: Access Denied | bucket=invoices-archive sse=aws:kms kms_key_id=arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<UUID> | kms.DescribeKey -> NotFoundException: Key 'arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<UUID>' does not exist",
+          "true": "Configuration error",
+          "base_pred": "Authentication failure",
+          "ft_pred": "Configuration error",
+          "ft_reason": "The calling principal lacks an IAM/resource policy grant for invoices-archive:PutObject.",
+          "ft_confidence": 0.97,
+          "base_raw": "{\n  \"category\": \"Authentication failure\",\n  \"reason\": \"The error message indicates an AccessDenied issue, which typically arises from authentication or authorization problems.\",\n  \"confidence\": 95\n}",
+          "trap_type": "Boundary Trap"
+        },
+        {
+          "idx": 30,
+          "input": "Name:         orders-api-<POD_ID>\nNamespace:    prod\nStatus:       Pending\nContainers:\n  api:\n    State:       Waiting\n      Reason:    ContainerCreating\nEvents:\n  Normal   Scheduled    3m                default-scheduler  Successfully assigned prod/orders-api-<POD_ID> to ip-<IP>.ec2.internal\n  Warning  FailedMount  52s (x9 over 3m)  kubelet            MountVolume.SetUp failed for volume \"tls-certs\" : secret \"orders-tls\" not found\n  Warning  FailedMount  40s               kubelet            Unable to attach or mount volumes: unmounted volumes=[tls-certs], unattached volumes=[tls-certs kube-api-access-<RESOURCE_ID>]: timed out waiting for the condition",
+          "true": "Configuration error",
+          "base_pred": "Network timeout",
+          "ft_pred": "Configuration error",
+          "ft_reason": "The kubelet timed out waiting for tls-certs to be mounted.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Network timeout\",\n  \"reason\": \"MountVolume.SetUp failed for volume 'tls-certs' : secret 'orders-tls' not found\",\n  \"confidence\": 8\n}",
+          "trap_type": "Multi-line Cloud Log"
+        }
+      ],
+      "regressions": [
+        {
+          "idx": 7,
+          "input": "2026-02-11 04:02:55.871 UTC [8] LOG S-<RESOURCE_ID>: payments/app_rw@<IP>:5432 closing because: connect failed (age=0s) | stats: 0 xacts/s, 0 queries/s, avg wait 29873214 us",
+          "true": "Database connection failure",
+          "base_pred": "Database connection failure",
+          "ft_pred": "INVALID",
+          "ft_reason": null,
+          "ft_confidence": null,
+          "base_raw": "{\n  \"category\": \"Database connection failure\",\n  \"reason\": \"connect failed\",\n  \"confidence\": 95\n}",
+          "trap_type": "Implicit Clue"
+        },
+        {
+          "idx": 36,
+          "input": "krb5kdc[<PID>](info): TGS_REQ (2 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17)}) <IP>: PROCESS_TGS: authtime 0, svc-hdfs@CORP.EXAMPLE for HTTP/namenode.corp.example@CORP.EXAMPLE, Ticket expired",
+          "true": "Authentication failure",
+          "base_pred": "Authentication failure",
+          "ft_pred": "Network timeout",
+          "ft_reason": "krb5kdc returned a TGS_REQ with expired authtime.",
+          "ft_confidence": 0.91,
+          "base_raw": "{\n  \"category\": \"Authentication failure\",\n  \"reason\": \"The ticket for HTTP/namenode.corp.example@CORP.EXAMPLE has expired due to the authtime being 0, indicating an expired ticket.\",\n  \"confidence\": 95\n}",
+          "trap_type": "Implicit Clue"
+        },
+        {
+          "idx": 40,
+          "input": "Name:         reports-cron-<POD_ID>\nNamespace:    analytics\nStatus:       Pending\nContainers:\n  job:\n    Image:       <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/reports:2026.02.3\n    State:       Waiting\n      Reason:    ImagePullBackOff\nEvents:\n  Normal   Pulling  2m (x4 over 4m)  kubelet  Pulling image \"<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/reports:2026.02.3\"\n  Warning  Failed   2m (x4 over 4m)  kubelet  Failed to pull image: rpc error: code = Unknown desc = failed to authorize: failed to fetch oauth token: unexpected status: 403 Forbidden: Your authorization token has expired. Reauthenticate and try again.\n  Normal   BackOff  30s (x9 over 4m) kubelet  Back-off pulling image",
+          "true": "Authentication failure",
+          "base_pred": "Authentication failure",
+          "ft_pred": "Configuration error",
+          "ft_reason": "The kubelet could not pull reports:2026.02.3 because the pod's authorization token expired.",
+          "ft_confidence": 0.95,
+          "base_raw": "{\n  \"category\": \"Authentication failure\",\n  \"reason\": \"The error message indicates a 403 Forbidden status, which typically means the authentication token has expired. This is a common issue in container images where the authorization token used to pull the image has expired.\",\n  \"confidence\": 95\n}",
+          "trap_type": "Multi-line Cloud Log"
+        }
+      ]
+    }
+  },
+  "promotion": "promoted run2_r8_lr2e4 into adapters/ (replacing run3_r32_lr5e5)",
+  "wandb_url": "https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/runs/mn5j8n79"
+}

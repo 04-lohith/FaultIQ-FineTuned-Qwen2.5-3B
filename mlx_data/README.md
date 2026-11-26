@@ -41,6 +41,8 @@ configs:
 
 This dataset was used to train [`lohithp04/faultiq-qwen2.5-3b-mlx-lora`](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-mlx-lora), a 6.57 MB LoRA adapter for Qwen2.5-3B-Instruct. That adapter raised held-out accuracy from 89.5% to 96.0% and boundary-trap accuracy from 70% to 95%.
 
+💻 **Code:** [github.com/04-lohith/FaultIQ](https://github.com/04-lohith/FaultIQ). It has the curation and split scripts (`make data` rebuilds these files byte-for-byte), training and evaluation.
+
 ## Task
 
 Given one log entry, the model returns JSON whose `category` is exactly one of these five classes:

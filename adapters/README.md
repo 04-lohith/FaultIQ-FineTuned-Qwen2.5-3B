@@ -32,6 +32,8 @@ A **6.57 MB LoRA adapter** that turns [`mlx-community/Qwen2.5-3B-Instruct-4bit`]
 
 Trained with QLoRA on an Apple M4 (16 GB) using [`mlx-lm`](https://github.com/ml-explore/mlx-lm), on [`lohithp04/faultiq-cloud-logs-mlx`](https://huggingface.co/datasets/lohithp04/faultiq-cloud-logs-mlx).
 
+💻 **Code:** [github.com/04-lohith/FaultIQ](https://github.com/04-lohith/FaultIQ). It has the training, evaluation, FastAPI serving (including an OpenAI-compatible endpoint) and the full experiment report.
+
 ## Results
 
 Same prompt and greedy decoding for both models, on 124 held-out rows:

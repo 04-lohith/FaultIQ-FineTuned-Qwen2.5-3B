@@ -1,0 +1,1063 @@
+{
+  "smoke": {
+    "log": "HikariPool-1 - Connection is not available, request timed out after 30000ms. (total=10, active=10, idle=0, waiting=24)",
+    "output": "{\"category\": \"Database connection failure\", \"reason\": \"HikariPool could not obtain a connection from the pool within the allocated time.\", \"confidence\": 0.91}",
+    "finish_reason": "stop",
+    "valid": true
+  },
+  "datasets": {
+    "test": {
+      "summary": {
+        "n": 74,
+        "accuracy": 1.0,
+        "schema_valid": 1.0,
+        "truncated": 0,
+        "avg_latency_s": 1.1983025974327206,
+        "avg_tokens_per_sec": 40.205965690929595,
+        "wrong": []
+      },
+      "rows": [
+        {
+          "idx": 1,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 2,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 3,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ts-food-delivery-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 4,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeAddresses was called with a parameter value that does not match the expected type or range.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 5,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"orders lost its MongoDB connection because the server rejected a socket connection.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 6,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 7,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:GetBucketAhttps://docs.aws.amazon.com/s3/latest/APIReference/.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 8,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for lambda:GetFunction, so Lambda denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 9,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"orders lost its MongoDB connection because the server rejected a socket connection.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 10,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 11,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"front-end could not establish a TCP connection with its upstream (connection refused/remote failure) during an injected network loss fault.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 12,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker lost its peer during an embedded peer-election.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 13,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 14,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 15,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 16,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 17,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 18,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:ListBuckets, so S3 denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 19,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd failed to allocate memory for a request.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 20,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 21,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 22,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 23,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 24,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"Portmap ran out of memory and was terminated by the OS.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 25,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 26,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker lost its peer during an embedded peer-election.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 27,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's DNS name could not be resolved (lookup failed), so xenon could not dial the MySQL server during initialization.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 28,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 29,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 30,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's DNS name could not be resolved (lookup failed), so xenon could not dial the MySQL server during initialization.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 31,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 32,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 33,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for s3:GetBucketAhttps://docs.aws.amazon.com/s3/latest/APIReference/.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 34,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeVolumeAttribute was called with a parameter value that does not exist.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 35,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker lost its peer with a WARN-level connection break.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 36,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's DNS name could not be resolved (lookup failed), so xenon could not dial the MySQL server during initialization.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 37,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:CreateAccountAlias, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 38,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeImages was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 39,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ts-contacts-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 40,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:DeleteAccessKey, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 41,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd failed to allocate memory for a request.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 42,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"front-end could not establish a TCP connection with its upstream (connection refused/remote failure) during an injected network loss fault.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 43,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 44,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 45,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 46,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"orders lost its MongoDB connection because the server rejected a socket connection.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 47,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 48,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's DNS name could not be resolved (lookup failed), so xenon could not dial the MySQL server during initialization.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 49,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ComposePostService could not resolve upstream user-service via DNS (getaddrinfo failed), so the Thrift socket never opened.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 50,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated sshd because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 51,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for lambda:GetFunction, so Lambda denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 52,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"httpd failed to allocate a page from the Linux kernel because all were in use.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 53,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 54,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"orders lost its MongoDB connection because the server rejected a socket connection.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 55,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated diskcheck because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 56,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 57,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The caller's IAM policy does not authorize GetConsoleScreenshot, so EC2 rejected the operation as unauthorized.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 58,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 59,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"ec2:DescribeSnapshots was called with a parameter value that EC2 does not accept.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 60,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 61,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 62,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 63,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"nacosdb-mysql's DNS name did not resolve (lookup failed), so xenon could not dial the MySQL server during initialization.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 64,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated xfs because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 65,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated htt_server because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 66,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ts-rebook-service's TCP dial timed out (i/o timeout), indicating packet loss or an unreachable pod network path.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 67,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"iam:GetRolePolicy referenced an IAM entity or setting (user, role, policy or profile) that is not configured.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 68,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListPolicies, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 69,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker lost its peer with a unexpected disconnect.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 70,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel OOM killer terminated updatedb because the host ran out of free memory and swap.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 71,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for cloudformation:DescribeAccountLimits, so Cloudformation denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 72,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal lacks an IAM/resource policy grant for iam:ListGroupsForUser, so IAM denied the request.\", \"confidence\": 0.98}"
+        },
+        {
+          "idx": 73,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ZooKeeper RecvWorker lost its peer with a network disruption or failure.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 74,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"catalogue could not open a connection to its MySQL database.\", \"confidence\": 0.91}"
+        }
+      ]
+    },
+    "gold_benchmark": {
+      "summary": {
+        "n": 50,
+        "accuracy": 0.92,
+        "schema_valid": 1.0,
+        "truncated": 0,
+        "avg_latency_s": 1.2752704732991698,
+        "avg_tokens_per_sec": 39.16449114867888,
+        "wrong": [
+          {
+            "idx": 6,
+            "truth": "Database connection failure",
+            "pred": "Network timeout"
+          },
+          {
+            "idx": 24,
+            "truth": "Configuration error",
+            "pred": "Authentication failure"
+          },
+          {
+            "idx": 36,
+            "truth": "Authentication failure",
+            "pred": "Network timeout"
+          },
+          {
+            "idx": 40,
+            "truth": "Authentication failure",
+            "pred": "Configuration error"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "idx": 1,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"order-svc timed out dialing its PostgreSQL db on startup.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 2,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"The MongoDB driver timed out waiting for a server to respond.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 3,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"ioredis could not open a TCP connection to the Redis server on port 6379.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 4,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"HikariPool could not open a socket to MySQL server within the configured timeout.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 5,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"The PostgreSQL backend for orders/app_rw@<IP>:5432 crashed during an ongoing connection.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 6,
+          "truth": "Database connection failure",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"A client connection to ledger/app timed out waiting for the server's next query.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 7,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"payments/app_rw@<IP>:5432 could not accept connections because the PostgreSQL server connection failed.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 8,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"The application could not connect to PostgreSQL because the server refused it.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 9,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"The kubelet could not connect to billing-db because the server did not accept TCP/IP connections.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 10,
+          "truth": "Database connection failure",
+          "pred": "Database connection failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Database connection failure\", \"reason\": \"A Celery task lost its MongoDB connection when the server reset it mid-session.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 11,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The ALB returned 504 Gateway Timeout because no target in the load balancer group responded within the idle timeout.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 12,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The plugin timed out waiting for a response from partner-bank.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 13,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The router's outbound request to inventory.prod.svc.cluster.local timed out.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 14,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The client's RPC deadline expired before the server could respond.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 15,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The API server did not respond to its ClientHello within the negotiated handshake timeout.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 16,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"ledger-sync's kernel socket stayed in SYN_SENT for 63 s after the first retransmission, giving up connect().\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 17,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"mtr showed intermittent loss on the path to payments-gw.internal, indicating a network hop delay or packet loss.\", \"confidence\": 0.86}"
+        },
+        {
+          "idx": 18,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"A Feign client timed out reading a response from pricing.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 19,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The HTTPS connection to api.partner.example timed out.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 20,
+          "truth": "Network timeout",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"The endpoint could not be reached within the ConnectTimeout.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 21,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"invoices-archive's KMS key is not configured for the current IAM policy (NotFoundException).\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 22,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"deploy failed because the trust policy for AssumeRoleWithWebIdentity is malformed.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 23,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"nginx failed to configure its cipher list because the ECDHE-RSA-AES256-GCM-SHA384 option was not available.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 24,
+          "truth": "Configuration error",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The API Gateway rejected the request because the apigw prod token was missing.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 25,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not find the ConfigurationMap it needed.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 26,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not find the DATABASE_URL secret defined in its configuration.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 27,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"containerd could not start the shim task because the entrypoint script had permission denied.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 28,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"Lambda rejected the request because orders-export's IAM role does not allow assumed-role invocations.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 29,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"The Hikari maximum pool size property could not be bound because the value 'twenty' is not a number.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 30,
+          "truth": "Configuration error",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet timed out waiting for its TLS-certs volume to be mounted.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 31,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal's IAM credentials have expired, so Amazon EC2 rejected the operation as unauthorized.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 32,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The JWT issuer's kid value (2026-03-rot) is not cached in Authgw, so the token could not be verified.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 33,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The OAuth 2 token issued by Google was expired or revoked.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 34,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The calling principal does not have an active IAM or Cognito access key pair configured.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 35,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The client's SCRAM-SHA-256 client-final-message did not match the server-stored key, so etl_writer rejected it.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 36,
+          "truth": "Authentication failure",
+          "pred": "Network timeout",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Network timeout\", \"reason\": \"krb5kdc returned a TGS_REQ with an expired ticket.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 37,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The Kerberos GSSHeader mechanism failed during principal authentication.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 38,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The caller's security token is invalid, so STS denied the request.\", \"confidence\": 0.97}"
+        },
+        {
+          "idx": 39,
+          "truth": "Authentication failure",
+          "pred": "Authentication failure",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Authentication failure\", \"reason\": \"The OAuth2 token passed to Spring Security was expired.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 40,
+          "truth": "Authentication failure",
+          "pred": "Configuration error",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Configuration error\", \"reason\": \"The kubelet could not pull the image because its authorization token had expired.\", \"confidence\": 0.96}"
+        },
+        {
+          "idx": 41,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"A ForkPoolWorker-7 child process could not be forked because the system was out of memory.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 42,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"Redis returned an error because the server is out of memory.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 43,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The liveness probe for an application aborted because the JVM spent too much time in GC.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 44,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"An ALB handler in node aborted because the JavaScript heap was full.\", \"confidence\": 0.95}"
+        },
+        {
+          "idx": 45,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The OOM Reaper collected all memory used by python3 processes because the host ran out of free memory.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 46,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The systemd OOM killer terminated ingest-worker.service because its memory usage exceeded the kernel's limits.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 47,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The kernel memory cgroup for the pod hit its limit and an OOM killer almost ran.\", \"confidence\": 0.9}"
+        },
+        {
+          "idx": 48,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The indexer's container ran out of memory and was OOMKilled.\", \"confidence\": 0.92}"
+        },
+        {
+          "idx": 49,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"The KafkaMessageListenerContainer's Java heap space was exhausted.\", \"confidence\": 0.91}"
+        },
+        {
+          "idx": 50,
+          "truth": "Memory exhaustion",
+          "pred": "Memory exhaustion",
+          "schema_valid": true,
+          "finish": "stop",
+          "raw": "{\"category\": \"Memory exhaustion\", \"reason\": \"build_matrix tried to allocate a large NumPy array that failed memory allocation.\", \"confidence\": 0.96}"
+        }
+      ]
+    }
+  },
+  "pooled_accuracy": 0.967741935483871,
+  "artifact": {
+    "repo": "lohithp04/faultiq-qwen2.5-3b-gguf",
+    "file": "faultiq-qwen2.5-3b-q4_k_m.gguf",
+    "sha256": "3f03de26a2677132a0e6cb76ff8b7780a6f4be922238e0f42fe3b99b21304e5a",
+    "quant": "Q4_K_M",
+    "runtime": "llama-server (llama.cpp commit 171527522, Metal, Apple M4)",
+    "decoding": {
+      "temperature": 0,
+      "max_tokens": 96,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 20
+    }
+  }
+}

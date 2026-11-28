@@ -24,3 +24,6 @@ experiments/*/dry_run/
 # --- build / reproduction outputs --------------------------------------------
 dist/
 eval/repro/
+
+# --- local build artefacts (fused model, GGUF conversion) ---------------------
+build/

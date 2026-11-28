@@ -13,6 +13,7 @@ The whole pipeline, from curation and training through evaluation to an OpenAI-c
 📊 **Experiment dashboard:** [W&B on CoreWeave Forge: FaultIQ](https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/reports/FaultIQ-QLoRA-Fine-Tuning-Evaluation-of-Qwen2-5-3B--VmlldzoxODM2NzkzMQ?accessToken=37gst0rq69fv5912j1apufko4vj4ehfvjkw98a56o1mic17gbzxk9t7pqpu7rc1w)
 🤗 **Model (LoRA adapter):** [lohithp04/faultiq-qwen2.5-3b-mlx-lora](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-mlx-lora)
 🤗 **Dataset:** [lohithp04/faultiq-cloud-logs-mlx](https://huggingface.co/datasets/lohithp04/faultiq-cloud-logs-mlx)
+🦙 **GGUF for Ollama / llama.cpp:** [lohithp04/faultiq-qwen2.5-3b-gguf](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-gguf), runnable with `ollama run hf.co/lohithp04/faultiq-qwen2.5-3b-gguf`
 📄 **Full write-up:** [`reports/experiment_report.md`](reports/experiment_report.md)
 
 ---
@@ -23,8 +24,17 @@ The whole pipeline, from curation and training through evaluation to an OpenAI-c
 |---|---|---|
 | **LoRA adapter** | [**lohithp04/faultiq-qwen2.5-3b-mlx-lora**](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-mlx-lora) | `adapters.safetensors` (6.57 MB, r = 8, α = 16), `adapter_config.json`, model card |
 | **Curated dataset** | [**lohithp04/faultiq-cloud-logs-mlx**](https://huggingface.co/datasets/lohithp04/faultiq-cloud-logs-mlx) | train 1,377 · validation 49 · test 74 · gold_benchmark 50 (mlx-lm chat JSONL) |
+| **GGUF model (any platform)** | [**lohithp04/faultiq-qwen2.5-3b-gguf**](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-gguf) | Adapter fused into Qwen2.5-3B, Q4_K_M, **1.93 GB**, runs in Ollama / llama.cpp / LM Studio. Same accuracy as the MLX adapter: test 100%, gold 92% |
 
-**Use the adapter straight from the Hub.** This doesn't need the repo, only Apple Silicon and `pip install mlx-lm huggingface_hub`:
+**Run it anywhere with one command** (Mac, Linux or Windows; CPU or GPU) via [Ollama](https://ollama.com):
+
+```bash
+ollama run hf.co/lohithp04/faultiq-qwen2.5-3b-gguf "HikariPool-1 - Connection is not available, request timed out after 30000ms. (total=10, active=10, idle=0, waiting=24)"
+# {"category": "Database connection failure", "reason": "HikariPool could not obtain a connection from the pool within the allocated time.", "confidence": 0.91}
+```
+The Hub repo includes the FaultIQ system prompt and the decoding settings (temperature 0, repeat penalty 1.1, max 96 tokens), so Ollama applies them automatically. With llama.cpp: `llama-server -hf lohithp04/faultiq-qwen2.5-3b-gguf --jinja`, then send the system prompt from the model card.
+
+**Use the adapter straight from the Hub (MLX, Apple Silicon).** This doesn't need the repo, only Apple Silicon and `pip install mlx-lm huggingface_hub`:
 
 ```python
 import json
@@ -52,7 +62,7 @@ print(json.loads(out))
 
 **Load the dataset:** `load_dataset("lohithp04/faultiq-cloud-logs-mlx")`, or with the `"gold_benchmark_meta"` config to get each gold row's trap type.
 
-Both artifacts are released for research and non-commercial use. The adapter follows the base model's [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE), and the dataset is derived from public research log collections (see its card for attribution).
+All three artifacts are released for research and non-commercial use. The adapter and GGUF follow the base model's [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE), and the dataset is derived from public research log collections (see its card for attribution).
 
 ---
 

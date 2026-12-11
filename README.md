@@ -11,14 +11,14 @@
 The whole pipeline, from curation and training through evaluation to an OpenAI-compatible API, runs on a **16 GB M4 MacBook**. Every stage is one `make` command.
 
 📊 **Experiment dashboard:** [W&B on CoreWeave Forge: FaultIQ](https://forge.coreweave.com/wandb/lohith_04-iiitdm-kancheepuram/FaultIQ/reports/FaultIQ-QLoRA-Fine-Tuning-Evaluation-of-Qwen2-5-3B--VmlldzoxODM2NzkzMQ?accessToken=37gst0rq69fv5912j1apufko4vj4ehfvjkw98a56o1mic17gbzxk9t7pqpu7rc1w)
-🤗 **Model (LoRA adapter):** [lohithp04/faultiq-qwen2.5-3b-mlx-lora](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-mlx-lora)
-🤗 **Dataset:** [lohithp04/faultiq-cloud-logs-mlx](https://huggingface.co/datasets/lohithp04/faultiq-cloud-logs-mlx)
+ **Model (LoRA adapter):** [lohithp04/faultiq-qwen2.5-3b-mlx-lora](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-mlx-lora)
+ **Dataset:** [lohithp04/faultiq-cloud-logs-mlx](https://huggingface.co/datasets/lohithp04/faultiq-cloud-logs-mlx)
 🦙 **GGUF for Ollama / llama.cpp:** [lohithp04/faultiq-qwen2.5-3b-gguf](https://huggingface.co/lohithp04/faultiq-qwen2.5-3b-gguf), runnable with `ollama run hf.co/lohithp04/faultiq-qwen2.5-3b-gguf`
 📄 **Full write-up:** [`reports/experiment_report.md`](reports/experiment_report.md)
 
 ---
 
-## 🤗 Pretrained artifacts on Hugging Face Hub
+## Pretrained artifacts on Hugging Face Hub
 
 | Artifact | Hub link | What's inside |
 |---|---|---|
